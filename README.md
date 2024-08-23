@@ -47,13 +47,13 @@ Build ocs2_ws，其中全是不需要修改的ros包，编译出的install文件
 ```bash
 cd /root/code/wukong4_perceptive_mpc
 ./scripts/ocs2-config.sh
-rsync -avzP install/ocs2/ root@192.168.1.120:/root/code/wukong4_perceptive_mpc/install/ocs2
+rsync -avzP install/ocs2 root@192.168.1.120:/root/code/wukong4_perceptive_mpc/install/
 ```
 Build perceptive_mpc_ws, 其中是perceptive-mpc的主要代码，包括实物代码、状态估计、nmpc、wbc等，编译出的install不到100M。
 实际调试时，修改代码后，将新的install文件夹复制到PICO或wukong4-pico上的对应路径下即可
 ```bash
 ./scripts/perceptive-mpc-config.sh
-rsync -avzP install/perceptive_mpc/ root@192.168.1.120:/root/code/wukong4_perceptive_mpc/install/perceptive_mpc
+rsync -avzP install/perceptive_mpc root@192.168.1.120:/root/code/wukong4_perceptive_mpc/install/
 ```
 
 ## wukong4-pico (Optional)
@@ -86,4 +86,8 @@ roslaunch wukong4_perceptive wukong4.launch
 1. wukong4_perceptive_mrt: error while loading shared libraries: libosqp.so: cannot open shared object file: No such file or directory
 ```bash
 sudo ldconfig
+```
+2. 容器中是root用户，所以在容器中创建的文件都属于root，本地无法修改，如：wukong4_hw是在容器中clone的，本地无法提交修改
+```bash
+sudo chown -R <user>:<user> wukong4_hw
 ```
