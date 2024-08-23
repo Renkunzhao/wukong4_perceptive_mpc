@@ -13,7 +13,7 @@ RUN sed -i "s@http://.*archive.ubuntu.com@http://mirrors.huaweicloud.com@g" /etc
     # 常用网络包
     apt install -y iputils-ping iproute2 wget curl && \
     # 构建工具、代码管理、数学库、空间管理
-    apt install -y build-essential cmake git vim libboost-all-dev libeigen3-dev ncdu
+    apt install -y build-essential cmake git vim gdb libboost-all-dev libeigen3-dev ncdu
 
     # 安装工程依赖
     # rviz/ros 可视化依赖

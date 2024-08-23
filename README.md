@@ -75,6 +75,11 @@ source install/perceptive_mpc/setup.bash
 roslaunch wukong4_perceptive wukong4.launch
 ```
 
+# Debug
+- 正常情况下实物是不能Debug的，除非还没开始控制电机，或者已经掐了急停，这时用apt安装的gdb即可
+- launch.json vscode gdb调试配置文件
+- gdb-config.sh 安装较新版本的gdb，并配置eigen输出格式使其便于查看
+
 # Q&A
 ## Q：模拟调试和wukong4-pico的意义：
 - A：为了改善实物调试的体验，代码是在本地编译再将install文件复制到PICO进行调试的，但这就涉及到install文件复制到远程后能否执行的问题，模拟调试和wukong4-pico提供了上实物之前的必要检查。
