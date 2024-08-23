@@ -12,5 +12,8 @@ catkin init
 catkin config --extend $PROJECT_DIR/install/ocs2/
 catkin config --install
 catkin config --install-space $PROJECT_DIR/install/perceptive_mpc/
-catkin config -DCMAKE_BUILD_TYPE=Release -DCMAKE_EXPORT_COMPILE_COMMANDS=ON --cmake-args -Wno-dev
+catkin config -DCMAKE_BUILD_TYPE=Release -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DSIMULATION=ON --cmake-args -Wno-dev
 catkin build
+
+cd $PROJECT_DIR
+rsync -avzP install/perceptive_mpc root@192.168.1.120:/root/code/wukong4_perceptive_mpc/install/

@@ -1,9 +1,9 @@
 <launch>
-  <arg name="elevation_mapping"     value="false" />
-  <arg name="mrt_type"              value="raisim"/>
-  <arg name="rviz"                  value="false"/>
-  <arg name="terrain"               value="step" />
-  <arg name="max_height"            value="0.2" />
+  <arg name="elevation_mapping"     default="false" />
+  <arg name="mrt_type"              default="local"/>
+  <arg name="rviz"                  default="false"/>
+  <arg name="terrain"               default="step" />
+  <arg name="max_height"            default="0.2" />
 
   <include file="$(find wukong4_hw_ros)/launch/wukong4_hw_ros.launch">
     <arg name="terrain_path"  value="$(find wukong4_perceptive)/terrain/$(arg terrain).png"/>

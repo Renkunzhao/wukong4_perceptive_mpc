@@ -69,10 +69,31 @@ PICO的性能太差了，不建议使用docker，所以需要手动安装整个�
 - wukong4_hw需要设置环境变量WORKSPACE, 确保RobotModels317的路径为/root/code/wukong4_perceptive_mpc/third_party, 且/root/.bashrc 中有设置
 
 # RUN 
+注意:install中的launch是复制进去的，而devel中的则是链接到源launch文件，所以修改launch文件后需要再build一下否则不会生效
+
+- 本地仿真调试时可以用一个launch文件打开全部节点，且无需设置IP
 ```bash
 cd /root/code/wukong4_perceptive_mpc/
 source install/perceptive_mpc/setup.bash
-roslaunch wukong4_perceptive wukong4.launch
+roslaunch wukong4_perceptive perceptive_mpc.launch mrt_type:=local
+```
+
+实物调试时，mrt运行在PICO上，其余节点运行在本地，注意：在launch文件中实际已经设置好了ROS_MASTER_URI和ROS_IP，手动export是非必要的
+- wukong4-ws
+```bash
+export ROS_MASTER_URI=http://192.168.1.1:11311/
+export ROS_IP=192.168.1.1
+cd /root/code/wukong4_perceptive_mpc/
+source install/perceptive_mpc/setup.bash
+roslaunch wukong4_perceptive perceptive_mpc.launch mrt_type:=remote
+```
+- PICO / wukong4-pico
+```bash
+export ROS_MASTER_URI=http://192.168.1.1:11311/
+export ROS_IP=192.168.1.120
+cd /root/code/wukong4_perceptive_mpc/
+source install/perceptive_mpc/setup.bash
+roslaunch wukong4_perceptive mrt.launch
 ```
 
 # Debug

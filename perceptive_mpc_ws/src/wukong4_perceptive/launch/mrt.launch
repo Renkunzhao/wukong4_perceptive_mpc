@@ -1,0 +1,26 @@
+<launch>
+    <arg name="mrt_type"              default="remote"/>
+
+    <group if="$(eval arg('mrt_type') == 'remote')">
+        <!-- 设置环境变量 -->
+        <env name="ROS_MASTER_URI"        value="http://192.168.1.1:11311" />
+        <env name="ROS_IP"                value="192.168.1.120" />
+    </group>
+
+    <arg name="terrain"               default="step" />
+    <arg name="max_height"            default="0.2" />
+
+    <arg name="config_name"           default="c_series"/>
+    <arg name="description_name"      default="ocs2_anymal_description"/>
+
+    <param name="config_name"         value="$(arg config_name)" />
+    <param name="urdfFile"                value="$(find wukong4_description)/urdf/wukong4.urdf"/>
+    <param name="$(arg description_name)" textfile="$(find wukong4_description)/urdf/wukong4.urdf"/>
+
+    <include file="$(find wukong4_hw_ros)/launch/wukong4_hw_ros.launch">
+        <arg name="terrain_path"  value="$(find wukong4_perceptive)/terrain/$(arg terrain).png"/>
+        <arg name="max_height"    value="$(arg max_height)"/>
+    </include>
+
+    <node pkg="wukong4_perceptive" type="wukong4_perceptive_mrt" name="wukong4_perceptive_mrt" output="screen" launch-prefix=""/>
+</launch>
