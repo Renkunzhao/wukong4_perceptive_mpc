@@ -14,4 +14,3 @@ catkin config --install
 catkin config --install-space $PROJECT_DIR/install/perceptive_mpc/
 catkin config -DCMAKE_BUILD_TYPE=Release -DCMAKE_EXPORT_COMPILE_COMMANDS=ON --cmake-args -Wno-dev
 catkin build
-jq -s 'add' $(find build/ -name compile_commands.json) > build/compile_commands.json
