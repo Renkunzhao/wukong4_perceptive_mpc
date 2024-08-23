@@ -1,0 +1,22 @@
+
+# src
+ocs2_ws
+third_party
+robot_record.csv
+
+# build
+.catkin_tools
+build
+devel
+install
+logs
+
+# clang
+.cache
+
+# debug
+gdb-*
+
+# python
+.ipynb_checkpoints
+__pycache__
