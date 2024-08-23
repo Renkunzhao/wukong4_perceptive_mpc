@@ -1,0 +1,31 @@
+<?xml version="1.0" ?>
+
+<launch>
+    <arg name="terrain_path"            default="$(find wukong4_perceptive)/terrain/step.png"/>
+    <arg name="max_height"              default="0.15"/>
+
+    <rosparam command="load" file="$(find wukong4_hw_ros)/config/wukong4_hw_ros.yaml"/>
+
+    <group ns="wukong4_hw">
+        <param name="plotDir"           value="$(find wukong4_hw)/../../plot/"/>
+        <param name="wukong4HWPath"     value="$(find wukong4_hw)"/>
+    </group>
+
+    <!-- MrtController -->
+    <group ns="MrtController">
+        <!-- The estimation config file. -->
+        <param name="estimationFile"    value="$(find wukong4_estimation)/config/estimation.info"/>
+        <!-- The wbc config file. -->
+        <param name="wbcFile"           value="$(find wukong4_wbc)/config/wbc.info"/>
+    </group>
+
+    <!-- RaisimManagerRos -->
+    <group ns="RaisimManagerRos">
+        <param name="terrain_path"      value="$(arg terrain_path)"/>
+        <param name="max_height"        value="$(arg max_height)"/>
+    </group>
+
+    <!-- The centroidal_model_rbd_conversions config file. -->
+    <param name="mrtFile"               value="$(find wukong4_hw_ros)/config/mrt.info"/>
+
+</launch>

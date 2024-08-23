@@ -1,0 +1,17 @@
+# these will overwrite the params in wukong4_hw config.yaml
+wukong4_hw:
+  # plain  |  multi-skill challenge | load from png
+  world_type:         plain
+  # whether have sensors in urdf
+  sensored:           false
+  # whether use joystick as control
+  joystick:           false
+
+MrtController:
+  mpc_freq:           100 # Hz
+  # The priority of the thread from 0 (lowest) to 99 (highest)
+  mpc_priority:       99
+  # whether use state ground truth in simulation
+  cheat_estimator:    false
+  # whether to update dummy observers, this may slow down mrtcontroller, only use it when needed
+  dummy_observer:     false

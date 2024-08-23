@@ -1,0 +1,7 @@
+# 这里只是列出可以通过的地形及其对应的高度，实际的设置在wukong4.launch中
+terrain_list:
+  step : 0.15
+  slope: 0.8
+  side_gap: 0.1
+  five_steps: 0.5
+  hurdles: 0.2

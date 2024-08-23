@@ -1,0 +1,42 @@
+root    SACRUM
+
+left_leg {
+    root    Hip_Z_L
+    tip     TIPTOE_L
+    joints {
+        [0] Hip_Z_L
+        [1] Hip_X_L
+        [2] Hip_Y_L
+        [3] Knee_L
+        [4] Ankle_Y_L
+        [5] Ankle_X_L
+    }
+}
+
+right_leg {
+    root    Hip_Z_R
+    tip     TIPTOE_R
+    joints {
+        [0] Hip_Z_R
+        [1] Hip_X_R
+        [2] Hip_Y_R
+        [3] Knee_R
+        [4] Ankle_Y_R
+        [5] Ankle_X_R
+    }
+}
+
+collisions {
+    collisionSpheres {
+        [0] "Knee_L, 0.08"
+        [1] "Knee_R, 0.08"
+    }
+    collisionOffsets {
+        (0,0) 0.0
+        (0,1) 0.0
+        (0,2) 0.0
+        (1,0) 0.0
+        (1,1) 0.0
+        (1,2) 0.0
+    }
+}

@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>wukong4_hw_ros</name>
+  <version>0.0.0</version>
+  <description>The wukong4_hw_ros package</description>
+
+  <!-- One maintainer tag required, multiple allowed, one person per tag -->
+  <!-- Example:  -->
+  <!-- <maintainer email="jane.doe@example.com">Jane Doe</maintainer> -->
+  <maintainer email="root@todo.todo">root</maintainer>
+
+  <license>TODO</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <depend>tf2_ros</depend>
+  <depend>grid_map_ros</depend>
+  <depend>convex_plane_decomposition_ros</depend>
+  <depend>ocs2_ros_interfaces</depend>
+  <depend>ocs2_raisim_ros</depend>
+  <depend>wukong4_description</depend>
+  <depend>wukong4_hw</depend>
+  <depend>wukong4_hw_msgs</depend>
+  <depend>wukong4_estimation</depend>
+  <depend>wukong4_wbc</depend>
+  <!-- The export tag contains other, unspecified, tags -->
+  <export>
+    <!-- Other tools can request additional information be placed here -->
+
+  </export>
+</package>

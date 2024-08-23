@@ -1,0 +1,213 @@
+<mujoco model="WuKongIV">
+  <compiler angle="radian" meshdir="../meshes/" autolimits="true"/>
+  <statistic meansize="0.18814" extent="1.53635" center="-0.006038 9.69072e-05 -0.111599"/>
+  <asset>
+    <material name="black" rgba="0.2 0.2 0.2 1"/>
+    <material name="white" rgba="1 1 1 1"/>
+
+    <mesh name="SACRUM" file="SACRUM.STL"/>
+    <mesh name="TORSO" file="TORSO.STL"/>
+    <mesh name="SCAPULA_R" file="SCAPULA_R.STL"/>
+    <mesh name="SHOULDER_R" file="SHOULDER_R.STL"/>
+    <mesh name="UPPERARM_R" file="UPPERARM_R.STL"/>
+    <mesh name="FOREARM_R" file="FOREARM_R.STL"/>
+    <mesh name="HAND_R" file="HAND_R.STL"/>
+    <mesh name="SCAPULA_L" file="SCAPULA_L.STL"/>
+    <mesh name="SHOULDER_L" file="SHOULDER_L.STL"/>
+    <mesh name="UPPERARM_L" file="UPPERARM_L.STL"/>
+    <mesh name="FOREARM_L" file="FOREARM_L.STL"/>
+    <mesh name="HAND_L" file="HAND_L.STL"/>
+    <mesh name="ILIUM_R" file="ILIUM_R.STL"/>
+    <mesh name="ISCHIUM_R" file="ISCHIUM_R.STL"/>
+    <mesh name="THIGH_R" file="THIGH_R.STL"/>
+    <mesh name="SHANK_R" file="SHANK_R.STL"/>
+    <mesh name="ASTRAGALUS_R" file="ASTRAGALUS_R.STL"/>
+    <mesh name="FOOT_R" file="FOOT_R.STL"/>
+    <mesh name="TIPTOE_R" file="TIPTOE_R.STL"/>
+    <mesh name="ILIUM_L" file="ILIUM_L.STL"/>
+    <mesh name="ISCHIUM_L" file="ISCHIUM_L.STL"/>
+    <mesh name="THIGH_L" file="THIGH_L.STL"/>
+    <mesh name="SHANK_L" file="SHANK_L.STL"/>
+    <mesh name="ASTRAGALUS_L" file="ASTRAGALUS_L.STL"/>
+    <mesh name="FOOT_L" file="FOOT_L.STL"/>
+    <mesh name="TIPTOE_L" file="TIPTOE_L.STL"/>
+  </asset>
+
+  <default>
+    <default class="joint">
+      <joint damping="1"/>
+    </default>
+    <default class="visual">
+    <geom material="black" contype="0" conaffinity="0" group="2"/>
+    </default>
+    <default class="collision">
+    <geom material="white" group="3"/>
+    </default>
+  </default>
+
+  <worldbody>
+    <body name="SACRUM" pos="0 0 0.77">
+      <inertial 
+        pos="0.00096078 -2.1928E-05 -0.025162" 
+        mass="3.2422"
+        fullinertia="0.01008488 0.00548956 0.00997073 -8.7E-07 -0.00016364 -2.8E-07"/>
+      <freejoint/>
+      <geom type="mesh" class="visual" mesh="SACRUM"/>
+      <body name="TORSO" pos="0.00010001 0 0.03751">
+        <inertial pos="0.002727 0.00010666 0.18215" quat="0.999947 0.000655149 0.0102999 -0.000408346" mass="14.544" diaginertia="0.448086 0.340758 0.178651"/>
+        <joint name="Waist" pos="0 0 0" axis="0 0 1" range="-0.698 0.698"/>
+        <geom type="mesh" class="visual" mesh="TORSO"/>
+        <geom size="0.1 0.155 0.24" pos="0 0 0.15" type="box" class="collision"/>
+        <body name="SCAPULA_R" pos="0 -0.1725 0.35275">
+          <inertial pos="-0.017297 -0.00031922 -0.0027747" quat="0.343379 0.65646 0.489279 0.460171" mass="1.0094" diaginertia="0.000910892 0.000857093 0.000710255"/>
+          <joint name="Shoulder_Z_R" pos="0 0 0" axis="0 0 -1" range="-0.366 0.366"/>
+          <geom type="mesh" class="visual" mesh="SCAPULA_R"/>
+          <body name="SHOULDER_R" pos="0.05725 0 0">
+            <inertial pos="-0.0030034 0.022918 0.00033814" quat="0.54221 0.0856796 -0.68597 0.477611" mass="0.95868" diaginertia="0.000775001 0.000767415 0.000635533"/>
+            <joint name="Shoulder_X_R" pos="0 0 0" axis="-1 0 0" range="-0.366 0.366"/>
+            <geom type="mesh" class="visual" mesh="SHOULDER_R"/>
+            <body name="UPPERARM_R" pos="0 -0.09525 0">
+              <inertial pos="-0.0063123 0.020504 -0.048583" quat="0.993318 -0.0762188 0.0340206 -0.0796976" mass="1.7239" diaginertia="0.0163319 0.0152254 0.00319307"/>
+              <joint name="Shoulder_Y_R" pos="0 0 0" axis="0 1 0" range="-1.788 0.714"/>
+              <geom type="mesh" class="visual" mesh="UPPERARM_R"/>
+              <geom size="0.025 0.025 0.13" pos="-0.01 -0.005 -0.13" type="box" class="collision"/>
+              <geom size="0.05 0.03" pos="0 -0.01 0" quat="0.707388 0.706825 0 0" type="cylinder" class="collision"/>
+              <body name="FOREARM_R" pos="0 0 -0.25">
+                <inertial pos="0.128184 -0.000724621 -0.0225491" quat="0.47669 0.520861 0.543756 0.453652" mass="0.456795" diaginertia="0.00756661 0.00747328 0.0003403"/>
+                <joint name="Elbow_R" pos="0 0 0" axis="0 1 0" range="-1.274 0.923"/>
+                <geom type="mesh" class="visual" mesh="FOREARM_R"/>
+                <geom pos="0.22429 0 -0.0252" type="mesh" class="visual" mesh="HAND_R"/>
+                <geom size="0.03" pos="0.23429 0 -0.0252" class="collision"/>
+              </body>
+            </body>
+          </body>
+        </body>
+        <body name="SCAPULA_L" pos="0 0.1725 0.35275">
+          <inertial pos="-0.017301 0.00030058 -0.0027747" quat="0.338851 0.633058 0.520565 0.461983" mass="1.0094" diaginertia="0.000909561 0.000858719 0.00070991"/>
+          <joint name="Shoulder_Z_L" pos="0 0 0" axis="0 0 1" range="-0.366 0.366"/>
+          <geom type="mesh" class="visual" mesh="SCAPULA_L"/>
+          <body name="SHOULDER_L" pos="0.05725 0 0">
+            <inertial pos="-0.0030034 -0.022922 0.00031317" quat="0.44163 0.738962 -0.0875738 0.501228" mass="0.95868" diaginertia="0.000777561 0.000765792 0.000634268"/>
+            <joint name="Shoulder_X_L" pos="0 0 0" axis="1 0 0" range="-0.366 0.366"/>
+            <geom type="mesh" class="visual" mesh="SHOULDER_L"/>
+            <body name="UPPERARM_L" pos="0 0.09525 0">
+              <inertial pos="-0.0056932 -0.020527 -0.048691" quat="0.981888 0.0780964 0.0675468 -0.158853" mass="1.7224" diaginertia="0.0156277 0.0147987 0.00337222"/>
+              <joint name="Shoulder_Y_L" pos="0 0 0" axis="0 1 0" range="-1.788 0.714"/>
+              <geom type="mesh" class="visual" mesh="UPPERARM_L"/>
+              <geom size="0.025 0.025 0.13" pos="-0.01 0.005 -0.13" type="box" class="collision"/>
+              <geom size="0.05 0.03" pos="0 0.01 0" quat="0.707388 0.706825 0 0" type="cylinder" class="collision"/>
+              <body name="FOREARM_L" pos="0 0 -0.25">
+                <inertial pos="0.128379 0.000722668 -0.0225279" quat="0.487179 0.514416 0.504838 0.493124" mass="0.456835" diaginertia="0.00360986 0.00356978 0.000286918"/>
+                <joint name="Elbow_L" pos="0 0 0" axis="0 1 0" range="-1.274 0.923"/>
+                <geom type="mesh" class="visual" mesh="FOREARM_L"/>
+                <geom pos="0.2243 0 -0.02505" type="mesh" class="visual" mesh="HAND_L"/>
+                <geom size="0.03" pos="0.2343 0 -0.02505" class="collision"/>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="ILIUM_R" pos="0.00010001 -0.045 -0.15049">
+        <inertial pos="-0.075151 -0.029746 0.011661" quat="0.655729 0.289912 0.449339 0.532978" mass="1.6695" diaginertia="0.00648945 0.00602328 0.00243467"/>
+        <joint name="Hip_Z_R" pos="0 0 0" axis="0 0 -1" range="-0.174 0.174"/>
+        <geom type="mesh" class="visual" mesh="ILIUM_R"/>
+        <geom size="0.046 0.01" pos="-0.129 -0.032 0" quat="0.707388 0 0.706825 0" type="cylinder" class="collision"/>
+        <body name="ISCHIUM_R" pos="0 -0.0325 0">
+          <inertial pos="-0.0061454 0.0083018 -0.00041435" quat="0.497306 0.454334 0.503256 0.541295" mass="1.489" diaginertia="0.00217596 0.001706 0.00122349"/>
+          <joint name="Hip_X_R" pos="0 0 0" axis="-1 0 0" range="-0.349 0.349"/>
+          <geom type="mesh" class="visual" mesh="ISCHIUM_R"/>
+          <body name="THIGH_R" pos="0 -0.0432 0">
+            <inertial pos="0.0047566 -0.027902 -0.039381" quat="0.688472 -0.00771552 -0.0479554 0.723635" mass="3.5319" diaginertia="0.0294266 0.0287505 0.00563724"/>
+            <joint name="Hip_Y_R" pos="0 0 0" axis="0 1 0" range="-2.207 0.462"/>
+            <geom type="mesh" class="visual" mesh="THIGH_R"/>
+            <geom size="0.05 0.15" pos="0 -0.02 -0.132" type="cylinder" class="collision"/>
+            <geom size="0.066 0.05" pos="0 -0.04 -0.01" quat="0.707388 0.706825 0 0" type="cylinder" class="collision"/>
+            <body name="SHANK_R" pos="0 0 -0.3">
+              <inertial pos="0.010628 -0.0095812 -0.051247" quat="0.967594 0.03789 -0.0177975 -0.249015" mass="2.7397" diaginertia="0.0150932 0.0145257 0.00313137"/>
+              <joint name="Knee_R" pos="0 0 0" axis="0 1 0" range="0.071 2.617"/>
+              <geom type="mesh" class="visual" mesh="SHANK_R"/>
+              <geom size="0.02 0.09" pos="0.02 0 -0.16" quat="0.988771 0 0.149438 0" type="cylinder" class="collision"/>
+              <geom size="0.036 0.025" pos="0.05 0 -0.04" quat="0.707388 0 0.706825 0" type="cylinder" class="collision"/>
+              <geom size="0.036 0.025" pos="0.05 0 -0.06" quat="0.707388 0 0.706825 0" type="cylinder" class="collision"/>
+              <body name="ASTRAGALUS_R" pos="0 0 -0.3">
+                <inertial pos="-0.014376 -3.454e-05 0.0057672" quat="0.488967 0.510457 0.505639 0.494645" mass="0.068615" diaginertia="2.95104e-05 2.57574e-05 8.84214e-06"/>
+                <joint name="Ankle_Y_R" pos="0 0 0" axis="0 1 0" range="-1.134 0.261"/>
+                <geom type="mesh" class="visual" mesh="ASTRAGALUS_R"/>
+                <body name="FOOT_R">
+                  <inertial pos="0.000452993 -0.000134272 -0.0299593" quat="0.0134568 0.707302 0.0136071 0.706652" mass="0.4259" diaginertia="0.00156765 0.0013991 0.000246156"/>
+                  <joint name="Ankle_X_R" pos="0 0 0" axis="-1 0 0" range="-0.222 0.222"/>
+                  <geom type="mesh" class="visual" mesh="FOOT_R"/>
+                  <geom pos="0 0 -0.031" type="mesh" class="visual" mesh="TIPTOE_R"/>
+                  <geom size="0.09 0.04 0.005" pos="0 0 -0.026" type="box" class="collision"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="ILIUM_L" pos="0.00010001 0.045 -0.15049">
+        <inertial pos="-0.075166 0.029681 0.011765" quat="0.5319 0.449496 0.290121 0.656403" mass="1.6675" diaginertia="0.00648702 0.00602087 0.00243651"/>
+        <joint name="Hip_Z_L" pos="0 0 0" axis="0 0 1" range="-0.174 0.174"/>
+        <geom type="mesh" class="visual" mesh="ILIUM_L"/>
+        <geom size="0.046 0.01" pos="-0.129 0.032 0" quat="0.707388 0 0.706825 0" type="cylinder" class="collision"/>
+        <body name="ISCHIUM_L" pos="0 0.0325 0">
+          <inertial pos="-0.0061396 -0.0083018 -0.00049822" quat="0.542155 0.502144 0.457633 0.494461" mass="1.489" diaginertia="0.0021736 0.00170364 0.00122385"/>
+          <joint name="Hip_X_L" pos="0 0 0" axis="1 0 0" range="-0.349 0.349"/>
+          <geom type="mesh" class="visual" mesh="ISCHIUM_L"/>
+          <body name="THIGH_L" pos="0 0.0412 0">
+            <inertial pos="0.0048204 0.029872 -0.039658" quat="0.723386 -0.0484232 -0.00757352 0.688702" mass="3.5416" diaginertia="0.0295456 0.0288746 0.00564825"/>
+            <joint name="Hip_Y_L" pos="0 0 0" axis="0 1 0" range="-2.207 0.462"/>
+            <geom type="mesh" class="visual" mesh="THIGH_L"/>
+            <geom size="0.05 0.15" pos="0 0.02 -0.132" type="cylinder" class="collision"/>
+            <geom size="0.066 0.05" pos="0 0.04 -0.01" quat="0.707388 0.706825 0 0" type="cylinder" class="collision"/>
+            <body name="SHANK_L" pos="0 0 -0.3">
+              <inertial pos="0.010866 0.0095055 -0.052181" quat="0.97037 -0.0379613 -0.0189007 0.237872" mass="2.7463" diaginertia="0.015146 0.0145446 0.00323918"/>
+              <joint name="Knee_L" pos="0 0 0" axis="0 1 0" range="0.071 2.617"/>
+              <geom type="mesh" class="visual" mesh="SHANK_L"/>
+              <geom size="0.02 0.09" pos="0.02 0 -0.16" quat="0.988771 0 0.149438 0" type="cylinder" class="collision"/>
+              <geom size="0.036 0.025" pos="0.05 0 -0.04" quat="0.707388 0 0.706825 0" type="cylinder" class="collision"/>
+              <geom size="0.036 0.025" pos="0.05 0 -0.06" quat="0.707388 0 0.706825 0" type="cylinder" class="collision"/>
+              <body name="ASTRAGALUS_L" pos="0 0 -0.3">
+                <inertial pos="-0.014376 -3.4496e-05 0.0057671" quat="0.419344 0.570667 0.562608 0.42657" mass="0.068615" diaginertia="2.95105e-05 2.7368e-05 7.23151e-06"/>
+                <joint name="Ankle_Y_L" pos="0 0 0" axis="0 1 0" range="-1.134 0.261"/>
+                <geom type="mesh" class="visual" mesh="ASTRAGALUS_L"/>
+                <body name="FOOT_L">
+                  <inertial pos="6.43006e-09 0.000587266 -0.0299593" quat="-0.0110082 0.707021 -0.0110082 0.707021" mass="0.4259" diaginertia="0.00156712 0.00139908 0.000245825"/>
+                  <joint name="Ankle_X_L" pos="0 0 0" axis="1 0 0" range="-0.222 0.222"/>
+                  <geom type="mesh" class="visual" mesh="FOOT_L"/>
+                  <geom pos="0 0 -0.031" type="mesh" class="visual" mesh="TIPTOE_L"/>
+                  <geom size="0.09 0.04 0.005" pos="0 0 -0.026" type="box" class="collision"/>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <motor class="joint" name="Waist" joint="Waist" ctrlrange="-200 200"/>
+    <motor class="joint" name="Shoulder_Z_R" joint="Shoulder_Z_R" ctrlrange="-200 200"/>
+    <motor class="joint" name="Shoulder_X_R" joint="Shoulder_X_R" ctrlrange="-200 200"/>
+    <motor class="joint" name="Shoulder_Y_R" joint="Shoulder_Y_R" ctrlrange="-200 200"/>
+    <motor class="joint" name="Elbow_R" joint="Elbow_R" ctrlrange="-200 200"/>
+    <motor class="joint" name="Shoulder_Z_L" joint="Shoulder_Z_L" ctrlrange="-200 200"/>
+    <motor class="joint" name="Shoulder_X_L" joint="Shoulder_X_L" ctrlrange="-200 200"/>
+    <motor class="joint" name="Shoulder_Y_L" joint="Shoulder_Y_L" ctrlrange="-200 200"/>
+    <motor class="joint" name="Elbow_L" joint="Elbow_L" ctrlrange="-200 200"/>
+    <motor class="joint" name="Hip_Z_R" joint="Hip_Z_R" ctrlrange="-200 200"/>
+    <motor class="joint" name="Hip_X_R" joint="Hip_X_R" ctrlrange="-200 200"/>
+    <motor class="joint" name="Hip_Y_R" joint="Hip_Y_R" ctrlrange="-200 200"/>
+    <motor class="joint" name="Knee_R" joint="Knee_R" ctrlrange="-200 200"/>
+    <motor class="joint" name="Ankle_Y_R" joint="Ankle_Y_R" ctrlrange="-200 200"/>
+    <motor class="joint" name="Ankle_X_R" joint="Ankle_X_R" ctrlrange="-200 200"/>
+    <motor class="joint" name="Hip_Z_L" joint="Hip_Z_L" ctrlrange="-200 200"/>
+    <motor class="joint" name="Hip_X_L" joint="Hip_X_L" ctrlrange="-200 200"/>
+    <motor class="joint" name="Hip_Y_L" joint="Hip_Y_L" ctrlrange="-200 200"/>
+    <motor class="joint" name="Knee_L" joint="Knee_L" ctrlrange="-200 200"/>
+    <motor class="joint" name="Ankle_Y_L" joint="Ankle_Y_L" ctrlrange="-200 200"/>
+    <motor class="joint" name="Ankle_X_L" joint="Ankle_X_L" ctrlrange="-200 200"/>
+  </actuator>
+
+</mujoco>

@@ -1,0 +1,47 @@
+<launch>
+    <!-- dummy | raisim -->
+    <arg name="mrt_type"              default="dummy"/>
+    <arg name="rviz"                  default="true"/>
+    <arg name="multiplot"             default="false"/>
+  
+    <arg name="config_name"           default="c_series"/>
+    <arg name="description_name"      default="ocs2_anymal_description"/>
+    <arg name="target_command"        default="$(find ocs2_anymal_mpc)/config/$(arg config_name)/targetCommand.info"/>
+
+    <param name="config_name"         value="$(arg config_name)" />
+    <param name="multiplot"           value="$(arg multiplot)"/>
+
+    <group if="$(arg rviz)">
+      <!-- Launch visualization -->
+      <include file="$(find ocs2_quadruped_interface)/launch/visualization.launch">
+          <arg name="description_name"   value="$(arg description_name)"/>
+      </include>
+    </group>
+
+    <!-- Load robot description -->
+    <param name="$(arg description_name)" textfile="$(find wukong4_description)/urdf/wukong4.urdf"/>
+    <param name="urdfFile"                value="$(find wukong4_description)/urdf/wukong4.urdf"/>
+
+    <node pkg="ocs2_anymal_mpc" type="ocs2_anymal_mpc_mpc_node" name="ocs2_anymal_mpc_mpc_node"
+          output="screen" args="$(arg description_name) $(arg config_name)" launch-prefix="gnome-terminal --"/>
+
+    <group if="$(eval arg('mrt_type') == 'dummy')">
+      <node pkg="ocs2_anymal_mpc" type="ocs2_anymal_mpc_dummy_mrt_node" name="ocs2_anymal_mpc_dummy_mrt_node"
+            output="screen" args="$(arg description_name) $(arg config_name)" launch-prefix="gnome-terminal --"/>
+    </group>
+    <group if="$(eval arg('mrt_type') == 'raisim')">
+      <node pkg="wukong4_perceptive" type="wukong4_perceptive_mrt" name="wukong4_perceptive_mrt" output="screen" launch-prefix=""/>
+    </group>
+
+    <node pkg="ocs2_anymal_commands" type="gait_command_node" name="gait_command_node"
+          output="screen" launch-prefix="gnome-terminal --"/>
+    
+    <node pkg="ocs2_anymal_commands" type="target_command_node" name="target_command_node"
+            output="screen" args="$(arg target_command)" launch-prefix="gnome-terminal --"/>
+
+    <!-- multiplot -->
+    <group if="$(arg multiplot)">
+      <include file="$(find ocs2_anymal_mpc)/launch/multiplot.launch"/>
+    </group>
+
+</launch>

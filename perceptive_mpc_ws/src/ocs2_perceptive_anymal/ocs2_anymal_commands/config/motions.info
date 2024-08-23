@@ -1,0 +1,9 @@
+dt      0.05;
+
+motionList
+{
+    [0] 20hz
+    [1] 50hz
+    [2] 200hz
+    [3] step
+}

@@ -1,0 +1,16 @@
+<package format="2">
+  <name>wukong4_hw_msgs</name>
+  <version>0.0.1</version>
+  <description>Provides wukong4_hw_msgs</description>
+
+  <author>yyn</author>
+  <maintainer email="22332134@zju.edu.cn">yyn</maintainer>
+  <license>TODO</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+  <build_depend>message_generation</build_depend>
+  <depend>std_msgs</depend>
+  <depend>ocs2_msgs</depend>
+  <exec_depend>message_runtime</exec_depend>
+
+</package>

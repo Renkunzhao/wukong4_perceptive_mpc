@@ -1,0 +1,310 @@
+model_settings
+{
+  algorithm                     DDP
+  recompileLibraries            false
+  robotName                     c_series
+
+  analyticalInverseKinematics   true
+
+  frictionCoefficient           0.5
+  gripperForce                  0.0   ; [N] negative gripper force -> minimum force in normal direction
+  muFrictionCone                0.1
+  deltaFrictionCone             5.0
+
+  muFootPlacement               0.1   ; magnitude scaling
+  deltaFootPlacement            0.01  ; [m] distance from constraint boundary where the barrier becomes quadratic.
+
+  muSdf                         2.5
+  deltaSdf                      0.005
+
+  muJointsPosition              0.1
+  deltaJointsPosition           0.01
+  muJointsVelocity              0.1
+  deltaJointsVelocity           0.1
+  muJointsTorque                1.0
+  deltaJointsTorque             1.0
+
+  joint_lower_limits
+  {
+     (0,0)  -0.785       ; Hip_Z_L
+     (1,0)  -1.57       ; Hip_X_L
+     (2,0)  -1.57       ; Hip_Y_L
+     (3,0)  0           ; Knee_L
+     (4,0)  -1.57       ; Ankle_Y_L
+     (5,0)  -1.57       ; Ankle_X_L
+     (6,0)  -0.785       ; Hip_Z_R
+     (7,0)  -1.57       ; Hip_X_R
+     (8,0)  -1.57       ; Hip_Y_R
+     (9,0)  0           ; Knee_R
+     (10,0) -1.57       ; Ankle_Y_R
+     (11,0) -1.57       ; Ankle_X_R
+  }
+
+  joint_upper_limits
+  {
+     (0,0)   0.785       ; Hip_Z_L
+     (1,0)   1.57       ; Hip_X_L
+     (2,0)   1.57       ; Hip_Y_L
+     (3,0)   3.14       ; Knee_L
+     (4,0)   1.57       ; Ankle_Y_L
+     (5,0)   1.57       ; Ankle_X_L
+     (6,0)   0.785       ; Hip_Z_R
+     (7,0)   1.57       ; Hip_X_R
+     (8,0)   1.57       ; Hip_Y_R
+     (9,0)   3.14       ; Knee_R
+     (10,0)  1.57       ; Ankle_Y_R
+     (11,0)  1.57       ; Ankle_X_R
+  }
+
+  joint_velocity_limits
+  {
+     (0,0)    10.0       ; Hip_Z_L
+     (1,0)    10.0       ; Hip_X_L
+     (2,0)    10.0       ; Hip_Y_L
+     (3,0)    10.0       ; Knee_L
+     (4,0)    10.0       ; Ankle_Y_L
+     (5,0)    10.0       ; Ankle_X_L
+     (6,0)    10.0       ; Hip_Z_R
+     (7,0)    10.0       ; Hip_X_R
+     (8,0)    10.0       ; Hip_Y_R
+     (9,0)    10.0       ; Knee_R
+     (10,0)   10.0       ; Ankle_Y_R
+     (11,0)   10.0       ; Ankle_X_R
+  }
+
+  joint_torque_limits
+  {
+     (0,0)   200.0       ; Hip_Z_L
+     (1,0)   200.0       ; Hip_X_L
+     (2,0)   200.0       ; Hip_Y_L
+     (3,0)   200.0       ; Knee_L
+     (4,0)   50.0        ; Ankle_Y_L
+     (5,0)   50.0        ; Ankle_X_L
+     (6,0)   200.0       ; Hip_Z_R
+     (7,0)   200.0       ; Hip_X_R
+     (8,0)   200.0       ; Hip_Y_R
+     (9,0)   200.0       ; Knee_R
+     (10,0)  50.0        ; Ankle_Y_R
+     (11,0)  50.0        ; Ankle_X_R
+  }
+
+  swing_trajectory_settings
+  {
+    liftOffVelocity                   0.2
+    touchDownVelocity                -0.4
+    swingHeight                       0.08
+    errorGain                         20.0
+    swingTimeScale                    0.15
+    sdfMidswingMargin                 0.04
+    terrainMargin                     0.04
+    previousFootholdFactor            0.2
+    previousFootholdDeadzone          0.025
+    previousFootholdTimeDeadzone      0.30
+    referenceExtensionAfterHorizon    1.0
+    swingTrajectoryFromReference      0
+    invertedPendulumHeight            0.6
+    nominalLegExtension               0.6
+    legOverExtensionPenalty           50.0
+  }
+}
+
+terrainPlane
+{
+  position
+  {
+    x       0.0;
+    y       0.0;
+    z       0.0;
+  }
+  orientation
+  {
+    roll    0.0;
+    pitch   0.0;
+    yaw     0.0;
+  }
+}
+
+defaultModeSequenceTemplate
+{
+  modeSequence
+  {
+    [0]  STANCE
+  }
+  switchingTimes
+  {
+    [0]  0.0
+    [1]  1.0
+  }
+}
+
+; DDP settings
+ddp
+{
+  algorithm                       SLQ
+
+  nThreads                        4
+  threadPriority                  50
+
+  maxNumIterations                1
+  minRelCost                      1e-1
+  constraintTolerance             5e-3
+
+  displayInfo                     false
+  displayShortSummary             false
+  checkNumericalStability         false
+  debugPrintRollout               false
+  debugCaching                    false
+
+  AbsTolODE                       1e-5
+  RelTolODE                       1e-3
+  maxNumStepsPerSecond            10000
+  timeStep                        0.015
+  backwardPassIntegratorType      ODE45
+
+  constraintPenaltyInitialValue   20.0
+  constraintPenaltyIncreaseRate   2.0
+
+  preComputeRiccatiTerms          true
+
+  useFeedbackPolicy               true
+
+  strategy                        LINE_SEARCH
+  lineSearch
+  {
+    minStepLength                 1e-4
+    maxStepLength                 1.0
+    hessianCorrectionStrategy     DIAGONAL_SHIFT
+    hessianCorrectionMultiple     1e-5
+  }
+}
+
+; Rollout settings
+rollout
+{
+  AbsTolODE                       1e-5
+  RelTolODE                       1e-3
+  timeStep                        0.015
+  integratorType                  ODE45
+  maxNumStepsPerSecond            10000
+  checkNumericalStability         false
+}
+
+mpc
+{
+  timeHorizon                     1.0
+  solutionTimeWindow              -1  ; [s]
+  coldStart                       false
+
+  debugPrint                      false
+
+  mpcDesiredFrequency             -1 ; [Hz]
+  mrtDesiredFrequency             400 ; [Hz]
+}
+
+; initial state
+initialRobotState
+{
+   ; orientation
+   (0,0) 0.0     ; x
+   (1,0) 0.0     ; y
+   (2,0) 0.0     ; z
+
+   ; position
+   (3,0) 0.0     ; x
+   (4,0) 0.0     ; y
+   (5,0) 0.60    ; z
+
+   ; angular velocity
+   (6,0) 0.0    ; x
+   (7,0) 0.0    ; y
+   (8,0) 0.0    ; z
+
+   ; translational velocity
+   (9,0)  0.0    ; x
+   (10,0) 0.0    ; y
+   (11,0) 0.0    ; z
+
+   ; joint state
+   (12,0)  0.0       ; Hip_Z_L
+   (13,0)  0.0       ; Hip_X_L
+   (14,0) -0.878902  ; Hip_Y_L
+   (15,0)  1.59093   ; Knee_L
+   (16,0) -0.712031  ; Ankle_Y_L
+   (17,0)  0.0       ; Ankle_X_L
+   (18,0)  0.0       ; Hip_Z_R
+   (19,0)  0.0       ; Hip_X_R
+   (20,0) -0.878902  ; Hip_Y_R
+   (21,0)  1.59093   ; Knee_R
+   (22,0) -0.712031  ; Ankle_Y_R
+   (23,0)  0.0       ; Ankle_X_R
+}
+
+tracking_cost_weights
+{
+    ; Base
+    roll                   100.0;
+    pitch                  300.0;
+    yaw                    300.0;
+    base_position_x       1000.0;
+    base_position_y       1000.0;
+    base_position_z       1500.0;
+    base_angular_vel_x      10.0;
+    base_angular_vel_y      30.0;
+    base_angular_vel_z      30.0;
+    base_linear_vel_x       15.0;
+    base_linear_vel_y       15.0;
+    base_linear_vel_z       30.0;
+
+    ; Per leg
+    joint_position
+    {
+      [0]    50.0       ; Hip_Z
+      [1]    20.0       ; Hip_X
+      [2]    20.0       ; Hip_Y
+      [3]    10.0       ; Knee
+      [4]    10.0       ; Ankle_Y
+      [5]    10.0       ; Ankle_X
+    }
+
+    joint_velocity
+    {
+      [0]    0.2        ; Hip_Z
+      [1]    0.02       ; Hip_X
+      [2]    0.02       ; Hip_Y
+      [3]    0.01       ; Knee
+      [4]    0.01       ; Ankle_Y
+      [5]    0.01       ; Ankle_X
+    }
+
+    foot_position
+    {
+      [0]    100.0      ; roll
+      [1]    100.0      ; pitch
+      [2]    100.0      ; yaw
+      [3]    60.0       ; x
+      [4]    60.0       ; y
+      [5]    60.0       ; z
+    }
+
+    foot_velocity
+    {
+      [0]    15.0       ; wx
+      [1]    15.0       ; wy
+      [2]    15.0       ; wz
+      [3]    10.0       ; vx
+      [4]    10.0       ; vy
+      [5]    10.0       ; vz
+    }
+
+    contact_force
+    {
+      [0]    0.0125       ; torque_x
+      [1]    0.00556      ; torque_y
+      [2]    0.00794      ; torque_z
+      [3]    0.00143      ; fx          
+      [4]    0.00143      ; fy 
+      [5]    0.001        ; fz
+    }
+}
+
+

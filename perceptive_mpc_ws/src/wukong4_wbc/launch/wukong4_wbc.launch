@@ -1,0 +1,13 @@
+<?xml version="1.0" ?>
+
+<launch>
+    <!-- The config file for the wukong4 hareware. -->
+    <arg name="configFile"          default="$(find wukong4_hw)/config/config.yaml"/>
+
+    <!-- make the files into global parameters -->
+    <param name="configFile"          value="$(arg configFile)" />
+
+    <node pkg="wukong4_wbc" type="wbc_test" name="wbc_test"
+          output="screen" launch-prefix=""/>
+
+</launch>

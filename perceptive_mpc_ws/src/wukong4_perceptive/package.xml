@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>wukong4_perceptive</name>
+  <version>0.0.0</version>
+  <description>The wukong4_perceptive package</description>
+
+  <!-- One maintainer tag required, multiple allowed, one person per tag -->
+  <!-- Example:  -->
+  <!-- <maintainer email="jane.doe@example.com">Jane Doe</maintainer> -->
+  <maintainer email="root@todo.todo">root</maintainer>
+
+  <license>TODO</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <depend>rospack</depend>
+  <depend>wukong4_hw_ros</depend>
+  <!-- RaisimMapManager -->
+  <depend>ocs2_raisim_ros</depend>
+  <!-- PerceptiveMrtInterface -->
+  <depend>ocs2_anymal_mpc</depend>
+  <!-- The export tag contains other, unspecified, tags -->
+  <export>
+    <!-- Other tools can request additional information be placed here -->
+
+  </export>
+</package>
