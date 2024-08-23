@@ -66,7 +66,7 @@ raisim Lic.
 ## PICO
 PICO的性能太差了，不建议使用docker，所以需要手动安装整个工程的依赖，参考Dockerfile.ocs2、workspace-config.sh手动安装即可
 注意：catkin build出的install文件中有大量写死的路径，所以要在本地编译，复制install文件到PICO上运行需要确保二者绝对路径一致，以下是一些需要留意的点
-- wukong4_hw需要设置环境变量
+- wukong4_hw需要设置环境变量WORKSPACE, 确保RobotModels317的路径为/root/code/wukong4_perceptive_mpc/third_party, 且/root/.bashrc 中有设置
 
 # RUN 
 ```bash
