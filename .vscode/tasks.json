@@ -8,6 +8,7 @@
             "type": "shell",
             "command": [
                 "cd ${workspaceFolder} && ",
+                "./scripts/perceptive-mpc-config.sh && ",
                 "mkdir -p build && ",
                 "jq -s 'add' $(find ocs2_ws/build/ perceptive_mpc_ws/build -name compile_commands.json) > build/compile_commands.json"
             ],
