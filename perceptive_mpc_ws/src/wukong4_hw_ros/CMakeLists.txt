@@ -6,6 +6,10 @@ find_package(PCL 1.10 REQUIRED)
 # Generate compile_commands.json for clang tools
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
+if (${SIMULATION})
+    add_definitions(-DUSE_SIM=\"${SIMULATION}\")
+endif ()
+
 set(CATKIN_PACKAGE_DEPENDENCIES
   tf2_ros
   grid_map_ros

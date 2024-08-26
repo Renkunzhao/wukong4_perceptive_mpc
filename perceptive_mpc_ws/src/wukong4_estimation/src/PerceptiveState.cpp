@@ -16,15 +16,15 @@ VectorXd PerceptiveState::update() {
     LinearKalmanFilter::update();
 
     if (odomFlag_) {
-        // ROS_INFO_STREAM_THROTTLE(0.5 ,"[PerceptiveState] modify x y and orientation using odometry.");
-        nav_msgs::Odometry odom = *(odomBuffer_.readFromRT());
+        // // ROS_INFO_STREAM_THROTTLE(0.5 ,"[PerceptiveState] modify x y and orientation using odometry.");
+        // nav_msgs::Odometry odom = *(odomBuffer_.readFromRT());
 
-        auto baseQuat = Eigen::Quaternion<double>(odom.pose.pose.orientation.w, odom.pose.pose.orientation.x,
-                                                  odom.pose.pose.orientation.y, odom.pose.pose.orientation.z);
-        Vector3d zyx = baseQuat.toRotationMatrix().eulerAngles(2, 1, 0);
-        ocs2::makeEulerAnglesUnique(zyx);
-        const auto yaw = ocs2::moduloAngleWithReference(zyx[0], zyxOffset_[0]);
-        zyxOffset_ << yaw, zyx[1], zyx[2];
+        // auto baseQuat = Eigen::Quaternion<double>(odom.pose.pose.orientation.w, odom.pose.pose.orientation.x,
+        //                                           odom.pose.pose.orientation.y, odom.pose.pose.orientation.z);
+        // Vector3d zyx = baseQuat.toRotationMatrix().eulerAngles(2, 1, 0);
+        // ocs2::makeEulerAnglesUnique(zyx);
+        // const auto yaw = ocs2::moduloAngleWithReference(zyx[0], zyxOffset_[0]);
+        // zyxOffset_ << yaw, zyx[1], zyx[2];
         // rbdState_.segment<3>(0) = zyxOffset_;
 
         // rbdState_[3] = odom.pose.pose.position.x;

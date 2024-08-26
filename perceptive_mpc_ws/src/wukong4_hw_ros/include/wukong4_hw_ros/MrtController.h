@@ -12,7 +12,9 @@
 
 // wukong4_hw
 #include <StateMachineController.h>
-#include <RaisimManager.h>
+#ifdef USE_SIM
+    #include <RaisimManager.h>
+#endif
 
 // ros
 #include <ros/init.h>
@@ -90,7 +92,6 @@ public:
   void updateContactState();
   void updateEstimation();
   void updateCheatEstimation();
-  void setSimManager(std::shared_ptr<RaisimManager> simManager){simManager_ = simManager;}
 
   void getMpcPolicy();
   void calculateJointTorque();
@@ -102,6 +103,9 @@ public:
     size_t startIndex = measuredRbdState_.size();
     size_t contactForceSize = info.inputDim-info.actuatedDofNum;
     for(int i=0;i<contactForceSize;i++) setScopeEntry(i+startIndex, mpcPolicy_.input[i]);
+
+    startIndex += contactForceSize; 
+    for(int i=0;i<12;i++) setScopeEntry(i+startIndex, cmdTau_.tail<12>()[i]);
   }
 
   void stop() override;
@@ -109,10 +113,12 @@ public:
 private:
 
   bool finishFlag_ = false;
-  int print_cnt = 0;
-  int print_freq = 500;
+  int print_cnt_mrt = 0;
+  int print_freq_mrt = 1000;
 
   bool dummyObserver_, cheatEstimator_;
+
+  Eigen::VectorXd jointKp_, jointKd_;
 
   std::unique_ptr<CentroidalModelMrtInterface> centroidalModelInterface_;
   ocs2::SystemObservation currentObs_, mpcPolicy_, mpcNextPolicy_;      //  CentroidalModel state and input
@@ -128,7 +134,6 @@ private:
 
   // state estimator
   // CheatEstimation
-  std::shared_ptr<RaisimManager> simManager_;
   vector_t measuredRbdState_;
   ContactStateFilter filter{9}; // 例如，滤波器大小为5
   std::vector<bool> contactState_{true, true};
@@ -141,6 +146,13 @@ private:
 
   ros::Publisher motionTargetPublisher_;
   ros::Publisher gaitPublisher_;
+
+#ifdef USE_SIM
+  public:
+    void setSimManager(std::shared_ptr<RaisimManager> simManager){simManager_ = simManager;}
+  private:
+    std::shared_ptr<RaisimManager> simManager_;
+#endif
 };
 
 } // CentroidalModel

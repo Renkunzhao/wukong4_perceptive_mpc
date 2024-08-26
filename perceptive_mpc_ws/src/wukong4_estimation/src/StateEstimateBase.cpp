@@ -26,7 +26,8 @@ void StateEstimateBase::updateImu(const Eigen::Quaternion<double>& quat, const V
   Vector3d zyx = quat.toRotationMatrix().eulerAngles(2, 1, 0);
   ocs2::makeEulerAnglesUnique(zyx);
   const auto yaw = ocs2::moduloAngleWithReference(zyx[0], zyxOffset_[0]);
-  zyxOffset_ << yaw, zyx[1], zyx[2];
+  // zyxOffset_ << yaw, zyx[1], zyx[2];
+  zyxOffset_ << 0, zyx[1], zyx[2];
   Vector3d angularVelGlobal = ocs2::getGlobalAngularVelocityFromEulerAnglesZyxDerivatives<double>(
       zyxOffset_, ocs2::getEulerAnglesZyxDerivativesFromLocalAngularVelocity<double>(zyxOffset_, angularVelLocal));
   updateAngular(zyxOffset_, angularVelGlobal);

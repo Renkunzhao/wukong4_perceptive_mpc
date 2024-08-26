@@ -7,7 +7,7 @@
     <rosparam command="load" file="$(find wukong4_hw_ros)/config/wukong4_hw_ros.yaml"/>
 
     <group ns="wukong4_hw">
-        <param name="plotDir"           value="$(find wukong4_hw)/../../plot/"/>
+        <param name="plotDir"           value="/root/code/wukong4_perceptive_mpc/plot/"/>
         <param name="wukong4HWPath"     value="$(find wukong4_hw)"/>
     </group>
 

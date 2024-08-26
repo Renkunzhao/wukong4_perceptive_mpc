@@ -24,7 +24,16 @@ MrtController::MrtController(std::string name, ::ros::NodeHandle nodeHandle, std
   nodeHandle.param("/MrtController/mpc_freq", mpcFreq_, 100.);
   nodeHandle.param("/MrtController/mpc_priority", mpcThreadPriority_, 99);
   nodeHandle.param("/MrtController/dummy_observer", dummyObserver_, false);
-  nodeHandle.param("/MrtController/cheat_estimator", cheatEstimator_, false);
+  #ifdef USE_SIM
+    nodeHandle.param("/MrtController/cheat_estimator", cheatEstimator_, false);
+  #else
+    cheatEstimator_ = false;
+  #endif
+  std::vector<double> joint_kp, joint_kd;
+  nodeHandle.getParam("/MrtController/joint_kp", joint_kp);
+  nodeHandle.getParam("/MrtController/joint_kd", joint_kd);
+  if (!joint_kp.empty()) {jointKp_ = Eigen::Map<vector_t>(joint_kp.data(), joint_kp.size());}
+  if (!joint_kd.empty()) {jointKd_ = Eigen::Map<vector_t>(joint_kd.data(), joint_kd.size());}
   ROS_INFO_STREAM("[Mrt] dummyObserver:" << dummyObserver_);
   ROS_INFO_STREAM("[Mrt] cheatEstimator:" << cheatEstimator_);
 
@@ -161,6 +170,7 @@ void MrtController::runMrt() {
   updateCurrentObservation();
   getMpcPolicy();
   calculateJointTorque();
+  getTorqueCommand();
   loggerUpdate();
 
   // Update observers
@@ -171,16 +181,17 @@ void MrtController::runMrt() {
   }
 
   /// check data communication
-  if (print_cnt % print_freq == 0) {
-    print_cnt = 0;
+  if (print_cnt_mrt % print_freq_mrt == 0) {
+    print_cnt_mrt = 0;
     // std::cerr << "\n### Mrt Controller Benchmarking";
     // std::cerr << "\n###   Maximum : " << controllerTimer_.getMaxIntervalInMilliseconds() << "[ms].";
     // std::cerr << "\n###   Average : " << controllerTimer_.getAverageInMilliseconds() << "[ms].";
     // std::cerr << "\n###   Latest  : " << controllerTimer_.getLastIntervalInMilliseconds() << "[ms]." << std::endl;
     // std::cout << "[WBC] tau: " << tauWbc_.tail<12>().transpose() << std::endl;
     // std::cout << "[Inv] tau: " << tauInv_.tail<12>().transpose() << std::endl;
+    std::cout << "[Mrt]: " << cmdTau_.transpose().tail<12>() << std::endl;
   }
-  print_cnt += 1;
+  print_cnt_mrt += 1;
 
   controllerTimer_.endTimer();
 
@@ -211,16 +222,8 @@ void MrtController::updateCurrentObservation(){
 void MrtController::updateContactState(){
   // TODO contactFlag here is not the real contact mode, need a contact detector
 
-  /**
-  * @brief cheat contact detection
-  * @note order in contactForce is R L
-  */
-  filter.update(simManager_->getContactState());
-  contactState_ = filter.getContactState();
-  currentObs_.mode = centroidalModelInterface_->getContactMode(contactState_);
-
-  // contactState_ = centroidalModelInterface_->getContactFlags(currentObs_.mode);
-  // currentObs_.mode = mpcPolicy_.mode;
+  contactState_ = centroidalModelInterface_->getContactFlags(currentObs_.mode);
+  currentObs_.mode = mpcPolicy_.mode;
 }
 
 void MrtController::updateEstimation(){
@@ -236,12 +239,22 @@ void MrtController::updateEstimation(){
 }
 
 void MrtController::updateCheatEstimation(){
+#ifdef USE_SIM
+  /**
+  * @brief cheat contact detection
+  * @note order in contactForce is R L
+  */
+  filter.update(simManager_->getContactState());
+  contactState_ = filter.getContactState();
+  currentObs_.mode = centroidalModelInterface_->getContactMode(contactState_);
+
   int gcDim, gvDim;
   simManager_->getDof(gcDim, gvDim);
   Eigen::VectorXd gc(gcDim), gv(gvDim), gf(gvDim);
   simManager_->getPrivilegeStates(gc, gv, gf);
 
   measuredRbdState_ = centroidalModelInterface_->raisimStateToRbdState(gc, gv);
+#endif
 }
 
 void MrtController::getMpcPolicy() {
@@ -262,10 +275,17 @@ void MrtController::calculateJointTorque(){
                                                     measuredRbdState_);
   invTimer_.endTimer();
 
+  pGain_ = jointKp_;
+  dGain_ = jointKd_;
+
+  pTarget_.head<9>() << initJntPos.head<9>().cast<double>();
+  dTarget_.head<9>().setZero();
+  ffTau_.head<9>().setZero();
+
   pTarget_.tail<12>() = centroidalModelInterface_->jointOrderRbdToHw(mpcPolicy_.state.tail<12>());
   dTarget_.tail<12>() = centroidalModelInterface_->jointOrderRbdToHw(mpcPolicy_.input.tail<12>());
   ffTau_.tail<12>() = centroidalModelInterface_->jointOrderRbdToHw(tauInv_.tail<12>());
-  
+
 }
 
 void MrtController::sendMotionTarget(Vec3f absBaseVelTarg_b, Vec3f deltaAngTarg_b, bool update){

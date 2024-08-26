@@ -10,11 +10,10 @@
 #include <sensor/sensor.h>        //IMU线程
 
 #ifdef USE_SIM
-#include <sensor/gyro_unit.h>       //IMU数据处理
-#include <RaisimManager.h>
+  #include <sensor/gyro_unit.h>       //IMU数据处理
+  #include <RaisimManager.h>
+  #include <wukong4_hw_ros/simulator/RaisimManagerRos.h>
 #endif
-
-#include <wukong4_hw_ros/simulator/RaisimManagerRos.h>
 
 #include "wukong4_perceptive/PerceptiveMrtInterface.h"
 

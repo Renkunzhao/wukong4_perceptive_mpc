@@ -15,3 +15,11 @@ MrtController:
   cheat_estimator:    false
   # whether to update dummy observers, this may slow down mrtcontroller, only use it when needed
   dummy_observer:     false
+  joint_kp: 
+        [ 100, 80, 80, 80, 80, 80, 80, 80, 80,
+          50, 75, 100, 100, 20, 20,
+          50, 75, 100, 100, 20, 20 ]
+  joint_kd:
+        [ 1, .4, .4, .4, .4, .4, .4, .4, .4,
+          .2, .4, .9, .9, .2, .2,
+          .2, .4, .9, .9, .2, .2]

@@ -4,13 +4,8 @@ project(wukong4_perceptive)
 # Generate compile_commands.json for clang tools
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-option(SIM "Use raisim backend as physics" ON)
-
-if (DEFINED SIM)
-    message(STATUS "Using raisim: " ${SIM})
-    add_definitions(-DUSE_SIM=\"${SIM}\")
-else ()
-    message(STATUS "Using Real robot backend by default.")
+if (${SIMULATION})
+    add_definitions(-DUSE_SIM=\"${SIMULATION}\")
 endif ()
 
 set(CATKIN_PACKAGE_DEPENDENCIES
@@ -89,4 +84,7 @@ install(TARGETS
 install(DIRECTORY config launch terrain
   DESTINATION ${CATKIN_PACKAGE_SHARE_DESTINATION}
 )
+
+install(FILES config/wukong4_21dof.xml
+        DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}/..)
 
