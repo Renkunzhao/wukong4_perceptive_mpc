@@ -170,7 +170,6 @@ void MrtController::runMrt() {
   updateCurrentObservation();
   getMpcPolicy();
   calculateJointTorque();
-  getTorqueCommand();
   loggerUpdate();
 
   // Update observers
@@ -189,7 +188,7 @@ void MrtController::runMrt() {
     // std::cerr << "\n###   Latest  : " << controllerTimer_.getLastIntervalInMilliseconds() << "[ms]." << std::endl;
     // std::cout << "[WBC] tau: " << tauWbc_.tail<12>().transpose() << std::endl;
     // std::cout << "[Inv] tau: " << tauInv_.tail<12>().transpose() << std::endl;
-    std::cout << "[Mrt]: " << cmdTau_.transpose().tail<12>() << std::endl;
+    // std::cout << "[Mrt]: " << cmdTau_.transpose().tail<12>() << std::endl;
   }
   print_cnt_mrt += 1;
 
@@ -214,9 +213,37 @@ void MrtController::updateCurrentObservation(){
   if(cheatEstimator_) updateCheatEstimation();
   else updateEstimation();
 
+  // for real robot set angular vel as 0
+  // measuredRbdState_.segment(18,3).setZero();
+
+  // for raisim set angular vel in z axis as 0
+  // measuredRbdState_[20] = 0;
+
+  // for raisim 增加突变
+
+
+  // for raisim 增加噪声和突变
+  std::mt19937 generator(std::random_device{}());
+  std::uniform_real_distribution<double> distribution(-0.05, 0.05);
+  if (print_cnt_mrt % print_freq_mrt == 0) {
+    for(int i=18;i<21;i++) measuredRbdState_[i] += 5*distribution(generator);
+  }
+  else{
+    for(int i=18;i<21;i++) measuredRbdState_[i] += distribution(generator);
+  }
+
+  // for real robot 设置最大最小值
+  // auto anlVelBase = measuredRbdState_.segment(18,3);
+  // for(int i=0;i<3;i++){
+  //   if(anlVelBase[i]>0.02) anlVelBase[i]=0.02;
+  //   if(anlVelBase[i]<-0.02) anlVelBase[i]=-0.02;
+  // }
+  // measuredRbdState_.segment(18,3) = anlVelBase;
+
   auto stateIput = centroidalModelInterface_->rbdStateToStateInput(measuredRbdState_);
   currentObs_.state = stateIput.first;
-  currentObs_.input = stateIput.second;
+  currentObs_.input = stateIput.second;   // useless, mpc don't take care of current input
+  currentObs_.input.setZero();
 }
 
 void MrtController::updateContactState(){
@@ -227,13 +254,16 @@ void MrtController::updateContactState(){
 }
 
 void MrtController::updateEstimation(){
-  stateEstimator_->updateJointStates(centroidalModelInterface_->jointOrderHwToRbd(jointPos_.tail<12>()),
-                                     centroidalModelInterface_->jointOrderHwToRbd(jointVel_.tail<12>()));
+  // stateEstimator_->updateJointStates(centroidalModelInterface_->jointOrderHwToRbd(jointPos_.tail<12>()),
+                                    //  centroidalModelInterface_->jointOrderHwToRbd(jointVel_.tail<12>()));
+  stateEstimator_->updateJointStates(centroidalModelInterface_->jointOrderHwToRbd(robotState.motorPosition.tail<12>().cast<double>()),
+                                     centroidalModelInterface_->jointOrderHwToRbd(robotState.motorVelocity.tail<12>().cast<double>()));
   stateEstimator_->updateContact(contactState_);
 
   Eigen::Quaternion<scalar_t> q(baseQuat(0), baseQuat(1), baseQuat(2), baseQuat(3));
   // The acceleration fluctuations in Raisim are too large to be usable.
-  stateEstimator_->updateImu(q, baseAngVel_b.cast<double>(), baseLinAcc_b.cast<double>());
+  // stateEstimator_->updateImu(q, baseAngVel_b.cast<double>(), baseLinAcc_b.cast<double>());
+  stateEstimator_->updateImu(q, robotState.baseRpyRate.cast<double>(), baseLinAcc_b.cast<double>());
   // stateEstimator_->updateImu(q, baseAngVel_b.cast<double>(), {0,0,9.8});
   measuredRbdState_ = stateEstimator_->update();
 }
@@ -270,7 +300,7 @@ void MrtController::calculateJointTorque(){
   // tauWbc_ = wbc_->update(centroidalObs_, centroidalPolicy_, centroidalNextPolicy_, contactState_);
 
   invTimer_.startTimer();
-  tauInv_ = centroidalModelInterface_->inputToTorque(currentObs_.state, mpcPolicy_.input, 
+  tauInv_ = centroidalModelInterface_->inputToTorque(mpcPolicy_.state, mpcPolicy_.input, 
                                                     VectorXd::Zero(centroidalModelInterface_->getCentroidalModelInfo().actuatedDofNum),
                                                     measuredRbdState_);
   invTimer_.endTimer();

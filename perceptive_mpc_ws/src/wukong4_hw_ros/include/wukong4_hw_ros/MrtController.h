@@ -96,7 +96,7 @@ public:
   void getMpcPolicy();
   void calculateJointTorque();
 
-  void loggerUpdate() const {
+  void loggerUpdate() {
     for(int i=0;i<measuredRbdState_.size();i++) setScopeEntry(i, measuredRbdState_[i]);
     
     auto info = centroidalModelInterface_->getCentroidalModelInfo();
@@ -104,8 +104,19 @@ public:
     size_t contactForceSize = info.inputDim-info.actuatedDofNum;
     for(int i=0;i<contactForceSize;i++) setScopeEntry(i+startIndex, mpcPolicy_.input[i]);
 
+    getTorqueCommand();
+
     startIndex += contactForceSize; 
     for(int i=0;i<12;i++) setScopeEntry(i+startIndex, cmdTau_.tail<12>()[i]);
+
+    startIndex += 12; 
+    for(int i=0;i<12;i++) setScopeEntry(i+startIndex, pTarget_.tail<12>()[i]);
+
+    startIndex += 12; 
+    for(int i=0;i<12;i++) setScopeEntry(i+startIndex, dTarget_.tail<12>()[i]);
+
+    startIndex += 12; 
+    for(int i=0;i<3;i++) setScopeEntry(i+startIndex, robotState.baseRpyRate[i]);
   }
 
   void stop() override;

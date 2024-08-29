@@ -258,7 +258,7 @@ tracking_cost_weights
     ; Per leg
     joint_position
     {
-      [0]    50.0       ; Hip_Z
+      [0]    20.0       ; Hip_Z
       [1]    20.0       ; Hip_X
       [2]    20.0       ; Hip_Y
       [3]    10.0       ; Knee
@@ -268,7 +268,7 @@ tracking_cost_weights
 
     joint_velocity
     {
-      [0]    0.2        ; Hip_Z
+      [0]    0.02       ; Hip_Z
       [1]    0.02       ; Hip_X
       [2]    0.02       ; Hip_Y
       [3]    0.01       ; Knee

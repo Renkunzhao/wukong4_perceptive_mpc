@@ -219,7 +219,7 @@ private:
         auto eulerXyz = eulerZyxToXyz(eulerZyx);
         auto baseAngVelInBase = rotateVectorOriginToBase(baseAngVelInWorld, eulerXyz);
         auto baseLinVelInBase = rotateVectorOriginToBase(baseLinVelInWorld, eulerXyz);
-        baseAngVelInBase[2] = 0;
+        // baseAngVelInBase[2] = 0;
 
         VectorXd switchedState = VectorXd::Zero(6+n);
         switchedState << eulerXyz, basePos, baseAngVelInBase, baseLinVelInBase, qJoints;
