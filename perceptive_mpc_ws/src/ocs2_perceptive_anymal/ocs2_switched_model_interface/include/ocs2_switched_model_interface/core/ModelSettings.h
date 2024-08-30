@@ -36,6 +36,11 @@ struct ModelSettings {
   scalar_t muSdf_ = 2.5;
   scalar_t deltaSdf_ = 0.005;
 
+  // Self collision avoidance relaxed barrier parameters and distance boundry
+  scalar_t muSelfCollision_ = 0.1;
+  scalar_t deltaSelfCollision_ = 0.01;
+  scalar_t distanceBoundry_ = 0.2;
+
   // Joint Limits
   joint_coordinate_t lowerJointLimits_ = joint_coordinate_t::Constant(-1e30);
   joint_coordinate_t upperJointLimits_ = joint_coordinate_t::Constant(1e30);

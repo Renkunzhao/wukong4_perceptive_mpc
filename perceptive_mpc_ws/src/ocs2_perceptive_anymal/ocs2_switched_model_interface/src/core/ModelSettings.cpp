@@ -56,6 +56,9 @@ ModelSettings loadModelSettings(const std::string& filename, bool verbose) {
   ocs2::loadData::loadPtreeValue(pt, modelSettings.deltaFootPlacement_, prefix + "deltaFootPlacement", verbose);
   ocs2::loadData::loadPtreeValue(pt, modelSettings.muSdf_, prefix + "muSdf", verbose);
   ocs2::loadData::loadPtreeValue(pt, modelSettings.deltaSdf_, prefix + "deltaSdf", verbose);
+  ocs2::loadData::loadPtreeValue(pt, modelSettings.muSelfCollision_, prefix + "muSelfCollision", verbose);
+  ocs2::loadData::loadPtreeValue(pt, modelSettings.deltaSelfCollision_, prefix + "deltaSelfCollision", verbose);
+  ocs2::loadData::loadPtreeValue(pt, modelSettings.distanceBoundry_, prefix + "distanceBoundry", verbose);
   ocs2::loadData::loadPtreeValue(pt, modelSettings.muJointsPosition_, prefix + "muJointsPosition", verbose);
   ocs2::loadData::loadPtreeValue(pt, modelSettings.deltaJointsPosition_, prefix + "deltaJointsPosition", verbose);
   ocs2::loadData::loadPtreeValue(pt, modelSettings.muJointsVelocity_, prefix + "muJointsVelocity", verbose);

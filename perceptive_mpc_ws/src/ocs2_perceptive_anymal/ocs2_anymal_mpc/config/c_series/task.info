@@ -17,6 +17,10 @@ model_settings
   muSdf                         2.5
   deltaSdf                      0.005
 
+  muSelfCollision               1.5
+  deltaSelfCollision            0.03
+  distanceBoundry               0.09
+
   muJointsPosition              0.1
   deltaJointsPosition           0.01
   muJointsVelocity              0.1

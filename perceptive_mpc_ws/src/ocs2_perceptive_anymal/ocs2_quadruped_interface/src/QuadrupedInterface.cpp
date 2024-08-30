@@ -15,6 +15,7 @@
 #include <ocs2_switched_model_interface/constraint/ZeroWrenchConstraint.h>
 #include <ocs2_switched_model_interface/core/SwitchedModelPrecomputation.h>
 #include <ocs2_switched_model_interface/cost/CollisionAvoidanceCost.h>
+#include <ocs2_switched_model_interface/cost/SelfCollisionAvoidanceCost.h>
 #include <ocs2_switched_model_interface/cost/FootPlacementCost.h>
 #include <ocs2_switched_model_interface/cost/FrictionConeCost.h>
 #include <ocs2_switched_model_interface/cost/MotionTrackingCost.h>
@@ -82,6 +83,11 @@ std::unique_ptr<ocs2::StateCost> QuadrupedInterface::createFootPlacementCost() c
 std::unique_ptr<ocs2::StateCost> QuadrupedInterface::createCollisionAvoidanceCost() const {
   return std::unique_ptr<ocs2::StateCost>(
       new CollisionAvoidanceCost(ocs2::RelaxedBarrierPenalty::Config(modelSettings().muSdf_, modelSettings().deltaSdf_)));
+}
+
+std::unique_ptr<ocs2::StateCost> QuadrupedInterface::createSelfCollisionAvoidanceCost() const {
+  return std::unique_ptr<ocs2::StateCost>(
+      new SelfCollisionAvoidanceCost(ocs2::RelaxedBarrierPenalty::Config(modelSettings().muSelfCollision_, modelSettings().deltaSelfCollision_), modelSettings().distanceBoundry_));
 }
 
 std::unique_ptr<ocs2::StateInputCost> QuadrupedInterface::createJointLimitsSoftConstraint() const {

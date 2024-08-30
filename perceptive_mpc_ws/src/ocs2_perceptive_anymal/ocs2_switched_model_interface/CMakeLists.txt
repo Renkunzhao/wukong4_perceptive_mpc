@@ -56,6 +56,7 @@ add_library(${PROJECT_NAME}
 	src/dynamics/ComKinoSystemDynamicsAd.cpp
 	src/dynamics/ComKinoDynamicsParameters.cpp
 	src/cost/CollisionAvoidanceCost.cpp
+	src/cost/SelfCollisionAvoidanceCost.cpp
 	src/cost/FootPlacementCost.cpp
 	src/cost/FrictionConeCost.cpp
 	src/cost/LinearStateInequalitySoftConstraint.cpp

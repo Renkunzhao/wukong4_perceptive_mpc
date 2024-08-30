@@ -127,6 +127,7 @@ class QuadrupedInterface : public ocs2::RobotInterface {
   std::unique_ptr<ocs2::StateCost> createMotionTrackingTerminalCost(matrix_t Q) const;
   std::unique_ptr<ocs2::StateCost> createFootPlacementCost() const;
   std::unique_ptr<ocs2::StateCost> createCollisionAvoidanceCost() const;
+  std::unique_ptr<ocs2::StateCost> createSelfCollisionAvoidanceCost() const;
   std::unique_ptr<ocs2::StateInputCost> createJointLimitsSoftConstraint() const;
   std::unique_ptr<ocs2::StateInputCost> createTorqueLimitsSoftConstraint(const joint_coordinate_t& nominalTorques) const;
   std::unique_ptr<ocs2::SystemDynamicsBase> createDynamics() const;
