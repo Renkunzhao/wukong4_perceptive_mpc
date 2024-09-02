@@ -217,14 +217,11 @@ void MrtController::updateCurrentObservation(){
   // measuredRbdState_.segment(18,3).setZero();
 
   // for raisim set angular vel in z axis as 0
-  // measuredRbdState_[20] = 0;
-
-  // for raisim 增加突变
-
+  measuredRbdState_[20] = 0;
 
   // for raisim 增加噪声和突变
   std::mt19937 generator(std::random_device{}());
-  std::uniform_real_distribution<double> distribution(-0.05, 0.05);
+  std::uniform_real_distribution<double> distribution(-0.1, 0.1);
   if (print_cnt_mrt % print_freq_mrt == 0) {
     for(int i=18;i<21;i++) measuredRbdState_[i] += 5*distribution(generator);
   }
@@ -254,10 +251,10 @@ void MrtController::updateContactState(){
 }
 
 void MrtController::updateEstimation(){
-  // stateEstimator_->updateJointStates(centroidalModelInterface_->jointOrderHwToRbd(jointPos_.tail<12>()),
-                                    //  centroidalModelInterface_->jointOrderHwToRbd(jointVel_.tail<12>()));
-  stateEstimator_->updateJointStates(centroidalModelInterface_->jointOrderHwToRbd(robotState.motorPosition.tail<12>().cast<double>()),
-                                     centroidalModelInterface_->jointOrderHwToRbd(robotState.motorVelocity.tail<12>().cast<double>()));
+  stateEstimator_->updateJointStates(centroidalModelInterface_->jointOrderHwToRbd(jointPos_.tail<12>()),
+                                     centroidalModelInterface_->jointOrderHwToRbd(jointVel_.tail<12>()));
+  // stateEstimator_->updateJointStates(centroidalModelInterface_->jointOrderHwToRbd(robotState.motorPosition.tail<12>().cast<double>()),
+                                    //  centroidalModelInterface_->jointOrderHwToRbd(robotState.motorVelocity.tail<12>().cast<double>()));
   stateEstimator_->updateContact(contactState_);
 
   Eigen::Quaternion<scalar_t> q(baseQuat(0), baseQuat(1), baseQuat(2), baseQuat(3));
