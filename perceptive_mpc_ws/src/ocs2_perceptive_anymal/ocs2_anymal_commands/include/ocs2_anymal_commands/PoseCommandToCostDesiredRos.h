@@ -35,6 +35,9 @@ namespace switched_model {
 class PoseCommandToCostDesiredRos {
  public:
   scalar_t targetDisplacementVelocity;
+  scalar_t targetDisplacementVelocity_X;
+  scalar_t targetDisplacementVelocity_Y;
+  scalar_t targetDisplacementAcceleration;
   scalar_t targetRotationVelocity;
   scalar_t trajGenerationTimeInterval;
   scalar_t comHeight;
@@ -53,6 +56,7 @@ class PoseCommandToCostDesiredRos {
   ocs2::TargetTrajectories HWCommandToTargetTrajectories(const ocs2::vector_t& baseLimit, const ocs2::SystemObservation& observation);
  private:
   scalar_t desiredTimeToTarget(scalar_t dyaw, scalar_t dx, scalar_t dy) const;
+  scalar_t desiredTimeToTargetBeta(scalar_t dyaw, scalar_t dx, scalar_t dy) const;
 
   void terrainCallback(const convex_plane_decomposition_msgs::PlanarTerrain::ConstPtr& msg);
 

@@ -28,6 +28,17 @@ struct BaseReferenceCommand {
   double baseHeight;
 };
 
+struct BaseReferenceCommandBeta {
+  double dx;
+  double dy;
+  double dyaw;
+  double baseHeight;
+  double t_total;
+  double acc;
+  double maxvx;
+  double maxvy;
+};
+
 struct Base2dReferenceTrajectory {
   EIGEN_MAKE_ALIGNED_OPERATOR_NEW
   std::vector<double> time;
@@ -48,9 +59,14 @@ Eigen::Vector2d velocityCommand2dInWorld(double headingVelocity, double lateralV
 
 Base2dReferenceTrajectory generate2DExtrapolatedBaseReference(const BaseReferenceHorizon& horizon, const BaseReferenceState& initialState,
                                                                 const BaseReferenceCommand& command);
+Base2dReferenceTrajectory generate2DExtrapolatedBaseReferenceBeta(const BaseReferenceHorizon& horizon, const BaseReferenceState& initialState,
+                                                                const BaseReferenceCommandBeta& command);
 
 BaseReferenceTrajectory generateExtrapolatedBaseReference(const BaseReferenceHorizon& horizon, const BaseReferenceState& initialState,
                                                           const BaseReferenceCommand& command,
+                                                          const switched_model::TerrainPlane& projectedHeadingFrame);
+BaseReferenceTrajectory generateExtrapolatedBaseReferenceBeta(const BaseReferenceHorizon& horizon, const BaseReferenceState& initialState,
+                                                          const BaseReferenceCommandBeta& command,
                                                           const switched_model::TerrainPlane& projectedHeadingFrame);
 
 BaseReferenceTrajectory generateExtrapolatedBaseReference(const BaseReferenceHorizon& horizon, const BaseReferenceState& initialState,
@@ -59,5 +75,7 @@ BaseReferenceTrajectory generateExtrapolatedBaseReference(const BaseReferenceHor
 
 BaseReferenceTrajectory generateExtrapolatedBaseReference(const BaseReferenceHorizon& horizon, const BaseReferenceState& initialState,
                                                           const BaseReferenceCommand& command, const grid_map::GridMap& gridMap);
+BaseReferenceTrajectory generateExtrapolatedBaseReferenceBeta(const BaseReferenceHorizon& horizon, const BaseReferenceState& initialState,
+                                                          const BaseReferenceCommandBeta& command, const grid_map::GridMap& gridMap);
 
 }  // namespace switched_model
