@@ -1,4 +1,6 @@
 <launch>
+    <arg name="terrain"               default="step" />
+    <arg name="max_height"            default="0.2" />
     <arg name="mrt_type"              default="remote"/>
 
     <group if="$(eval arg('mrt_type') == 'remote')">
@@ -6,9 +8,6 @@
         <env name="ROS_MASTER_URI"        value="http://192.168.1.1:11311" />
         <env name="ROS_IP"                value="192.168.1.120" />
     </group>
-
-    <arg name="terrain"               default="step" />
-    <arg name="max_height"            default="0.2" />
 
     <arg name="config_name"           default="c_series"/>
     <arg name="description_name"      default="ocs2_anymal_description"/>

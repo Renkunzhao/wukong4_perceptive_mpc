@@ -4,5 +4,5 @@ target_frame_id: 'odom'
 submap:
   width: 5.0
   length: 20.0
-publish_to_controller: false
+publish_to_controller: true
 frequency: 20.0

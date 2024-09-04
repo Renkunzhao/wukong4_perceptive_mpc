@@ -271,9 +271,9 @@ void MrtController::updateCheatEstimation(){
   * @brief cheat contact detection
   * @note order in contactForce is R L
   */
-  filter.update(simManager_->getContactState());
-  contactState_ = filter.getContactState();
-  currentObs_.mode = centroidalModelInterface_->getContactMode(contactState_);
+  // filter.update(simManager_->getContactState());
+  // contactState_ = filter.getContactState();
+  // currentObs_.mode = centroidalModelInterface_->getContactMode(contactState_);
 
   int gcDim, gvDim;
   simManager_->getDof(gcDim, gvDim);

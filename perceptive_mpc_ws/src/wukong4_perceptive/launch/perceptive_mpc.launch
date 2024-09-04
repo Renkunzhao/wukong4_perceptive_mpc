@@ -1,8 +1,10 @@
 <launch>
+    <arg name="terrain"               default="step" />
+    <arg name="max_height"            default="0.2" />
+    <arg name="mrt_type"              default="dummy"/>
+
     <arg name="rviz"                  default="true"/>
     <arg name="multiplot"             default="false"/>
-    <!-- dummy | remote | local -->
-    <arg name="mrt_type"              default="dummy"/>
   
     <arg name="config_name"           default="c_series"/>
     <arg name="description_name"      default="ocs2_anymal_description"/>
@@ -41,6 +43,8 @@
     </group>
     <group if="$(eval arg('mrt_type') == 'local')">
       <include file="$(find wukong4_perceptive)/launch/mrt.launch">
+        <arg name="terrain"               value="$(arg terrain)"/>
+        <arg name="max_height"            value="$(arg max_height)"/>
         <arg name="mrt_type"              value="$(arg mrt_type)"/>
       </include>
     </group>

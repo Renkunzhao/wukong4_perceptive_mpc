@@ -272,7 +272,7 @@ tracking_cost_weights
 
     joint_velocity
     {
-      [0]    0.2       ; Hip_Z
+      [0]    0.2        ; Hip_Z
       [1]    0.02       ; Hip_X
       [2]    0.02       ; Hip_Y
       [3]    0.01       ; Knee

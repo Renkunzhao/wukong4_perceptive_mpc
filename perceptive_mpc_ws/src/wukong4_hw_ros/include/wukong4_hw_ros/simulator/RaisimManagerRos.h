@@ -155,7 +155,7 @@ class RaisimManagerRos : public RaisimManager {
         transformStamped.transform.rotation.y = gc_[5];
         transformStamped.transform.rotation.z = gc_[6];
 
-        tfBroadcaster_.sendTransform(transformStamped);
+        // tfBroadcaster_.sendTransform(transformStamped);
     }
 
     // these should be read from rosparam

@@ -1,17 +1,12 @@
 <launch>
   <arg name="elevation_mapping"     default="false" />
+  <arg name="terrain"               default="five_steps" />
+  <arg name="max_height"            default="0.6" />
   <arg name="mrt_type"              default="local"/>
-  <arg name="rviz"                  default="false"/>
-  <arg name="terrain"               default="step" />
-  <arg name="max_height"            default="0.2" />
-
-  <include file="$(find wukong4_hw_ros)/launch/wukong4_hw_ros.launch">
-    <arg name="terrain_path"  value="$(find wukong4_perceptive)/terrain/$(arg terrain).png"/>
-    <arg name="max_height"    value="$(arg max_height)"/>
-  </include>
+  <arg name="rviz"                  default="true"/>
 
   <!-- Launch the elevation mapping node. -->
-  <!-- <group if="$(arg elevation_mapping)">
+  <group if="$(arg elevation_mapping)">
     <node pkg="elevation_mapping_cupy" type="elevation_mapping_node" name="elevation_mapping" output="screen">
       <rosparam command="load" file="$(find wukong4_perceptive)/config/elevation_mapping_cupy.yaml"/>
       <rosparam command="load" file="$(find wukong4_perceptive)/config/elevation_mapping_cupy_sensor.yaml"/>
@@ -22,18 +17,20 @@
       <arg name="terrain_path"  value="$(find wukong4_perceptive)/terrain/$(arg terrain).png"/>
       <arg name="max_height"    value="$(arg max_height)"/>
     </include>
-  </group> -->
+  </group>
 
   <!-- Launch the plane decomposition node. -->
-  <!-- <include file="$(find convex_plane_decomposition_ros)/launch/convex_plane_decomposition.launch">
+  <include file="$(find convex_plane_decomposition_ros)/launch/convex_plane_decomposition.launch">
     <arg name="node_parameter_file" value="$(find wukong4_perceptive)/config/plane_segmentation.yaml"/>
-  </include> -->
+  </include>
 
   <!-- tf transform between odom and wolrd -->
   <node pkg="tf2_ros" type="static_transform_publisher" name="odom_to_world" args="0 0 0. 0 0 0 odom world" />
 
   <!-- Launch the perceptive mpc node. -->
   <include file="$(find wukong4_perceptive)/launch/perceptive_mpc.launch">
+    <arg name="terrain"               value="$(arg terrain)"/>
+    <arg name="max_height"            value="$(arg max_height)"/>
     <arg name="mrt_type"              value="$(arg mrt_type)"/>
     <arg name="rviz"                  value="$(arg rviz)"/>
   </include>

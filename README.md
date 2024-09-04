@@ -81,15 +81,15 @@ roslaunch wukong4_perceptive perceptive_mpc.launch mrt_type:=local
 实物调试时，mrt运行在PICO上，其余节点运行在本地，注意：在launch文件中实际已经设置好了ROS_MASTER_URI和ROS_IP，手动export是非必要的
 - wukong4-ws
 ```bash
-export ROS_MASTER_URI=http://192.168.1.1:11311/
-export ROS_IP=192.168.1.1
+export ROS_MASTER_URI=http://192.168.1.199:11311/
+export ROS_IP=192.168.1.199
 cd /root/code/wukong4_perceptive_mpc/
 source install/perceptive_mpc/setup.bash
 roslaunch wukong4_perceptive perceptive_mpc.launch mrt_type:=remote
 ```
 - PICO / wukong4-pico
 ```bash
-export ROS_MASTER_URI=http://192.168.1.1:11311/
+export ROS_MASTER_URI=http://192.168.1.199:11311/
 export ROS_IP=192.168.1.120
 cd /root/code/wukong4_perceptive_mpc/
 source install/perceptive_mpc/setup.bash

@@ -6,7 +6,7 @@ mkdir -p $PROJECT_DIR/ocs2_ws/src
 cd $PROJECT_DIR/ocs2_ws/src
 
 # Clone ocs2
-git clone --recurse-submodules --depth=1 https://github.com/leggedrobotics/ocs2.git
+git clone --recurse-submodules --depth=1 https://github.com/Renkunzhao/ocs2.git
 
 # Clone pinocchio
 git clone --recurse-submodules --depth=1 https://github.com/leggedrobotics/pinocchio.git
@@ -22,7 +22,7 @@ git clone --depth=1 https://github.com/leggedrobotics/ocs2_robotic_assets.git
 git clone --depth=1 https://github.com/ANYbotics/grid_map.git
 
 # Clone elevation mapping cupy
-git clone --depth=1 https://github.com/leggedrobotics/elevation_mapping_cupy.git
+git clone --depth=1 https://github.com/Renkunzhao/elevation_mapping_cupy.git
 
 # Clone raisim
 git clone --depth=10 https://github.com/raisimTech/raisimLib.git
