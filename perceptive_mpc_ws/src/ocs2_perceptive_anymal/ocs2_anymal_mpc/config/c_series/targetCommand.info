@@ -1,23 +1,23 @@
 targetDisplacementVelocity      0.2;
 targetDisplacementAcceleration  0.4;
-targetDisplacementVelocity_X    0.2;
+targetDisplacementVelocity_X    0.4;
 targetDisplacementVelocity_Y    0.2;
 targetRotationVelocity        0.3;
 trajGenerationTimeInterval    2.0;
-comHeight                     0.73;
+comHeight                     0.6;
 
 defaultJointState
 {
    (0,0)  0.0        ; Hip_Z_L
    (1,0)  0.0        ; Hip_X_L
-   (2,0) -0.4791     ; Hip_Y_L
-   (3,0)  0.83075    ; Knee_L
-   (4,0) -0.35165    ; Ankle_Y_L
+   (2,0) -0.878902   ; Hip_Y_L
+   (3,0)  1.59093    ; Knee_L
+   (4,0) -0.712031   ; Ankle_Y_L
    (5,0)  0.0        ; Ankle_X_L
    (6,0)  0.0        ; Hip_Z_R
    (7,0)  0.0        ; Hip_X_R
-   (8,0) -0.4791     ; Hip_Y_R
-   (9,0)  0.83075    ; Knee_R
-   (10,0)-0.35165    ; Ankle_Y_R
+   (8,0) -0.878902   ; Hip_Y_R
+   (9,0)  1.59093    ; Knee_R
+   (10,0) -0.712031  ; Ankle_Y_R
    (11,0)  0.0       ; Ankle_X_R
 }

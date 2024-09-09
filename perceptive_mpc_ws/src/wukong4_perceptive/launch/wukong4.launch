@@ -1,6 +1,6 @@
 <launch>
   <arg name="elevation_mapping"     default="false" />
-  <arg name="terrain"               default="five_steps" />
+  <arg name="terrain"               default="slope" />
   <arg name="max_height"            default="0.6" />
   <arg name="mrt_type"              default="local"/>
   <arg name="rviz"                  default="true"/>

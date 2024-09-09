@@ -1,7 +1,13 @@
 # perceptive_mpc_ws
 
-## Overview
-本项目基于ETH Zurich的Robotic Systems Lab（RSL）实验室的两项工作：[OCS2](https://github.com/leggedrobotics/ocs2)（Optimal Control for Switched Systems）和[elevation_mapping_cupy](https://github.com/leggedrobotics/elevation_mapping_cupy)。通过结合这两项工作的成果，本项目旨在实现高效的最优控制和精确的地形映射，为机器人系统提供可靠的移动和操作能力。
+# Overview
+本项目基于ETH Zurich的Robotic Systems Lab（RSL）实验室的两项工作：[OCS2](https://github.com/leggedrobotics/ocs2)（Optimal Control for Switched Systems）和[elevation_mapping_cupy](https://github.com/leggedrobotics/elevation_mapping_cupy)。通过结合这两项工作的成果，本项目旨在结合感知信息规划仿人机器人的运动，使其可以通过台阶、斜坡等结构化地形。
+
+| Terrain       | Height |
+| ------------- | ------ |
+| step, hurdles | 0.2m   |
+| five_steps    | 0.6m   |
+| slopes        | 0.6m   |
 
 # 缩写
 | 名词      | 维度    | 含义    |
@@ -28,20 +34,9 @@
 - state = [eulerXyz, p, wb, vb, qj]
 - input = [fl_left, τl_left, fl_right, τl_right, dqj]
 
-## switched model pinocchioInterface
-* pinocchio state = [basePos(0-2) baseQuad(3-6) q(7-18)]
-
-* basePos: Base position in Origin frame (3x1)
-* baseQuad: (x,y,z,w) (4x1)
-* q: Joint angles per leg [HipZ HipX HipY Knee AnkleY AnkleX] (6x1) [2x]
-
-* pinocchio velocity = [v(0-2) w(3-5) qj(6-17)]
-
-* v: Base linear velocity in Base Frame (3x1)
-* w: Base angular velocity in Base Frame (3x1)
-* qj: Joint velocities per leg [HipZ HipX HipY Knee AnkleY AnkleX] (6x1)
-
-* src/ocs2/ocs2_robotic_examples/ocs2_perceptive_anymal/ocs2_anymal_models/src/QuadrupedCom.cpp
+## [Pinocchio Interface](src/ocs2_perceptive_anymal/ocs2_anymal_models/src/QuadrupedCom.cpp)
+- gc = [p, q(x,y,z,w) qj]
+- gv = [vb, wb, dqj]
 
 # [Rigid body dynamics model state (rbdState)](../ocs2_ws/src/ocs2/ocs2_pinocchio/ocs2_centroidal_model/include/ocs2_centroidal_model/CentroidalModelRbdConversions.h)
 - state = [eulerZyx, p, qj, ww, vw, dqj]

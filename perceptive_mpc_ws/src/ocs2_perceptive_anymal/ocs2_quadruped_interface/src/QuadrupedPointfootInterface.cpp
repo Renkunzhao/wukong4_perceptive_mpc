@@ -29,7 +29,7 @@ QuadrupedPointfootInterface::QuadrupedPointfootInterface(const kinematic_model_t
   problemPtr_->costPtr->add("MotionTrackingCost", createMotionTrackingCost());
   problemPtr_->stateCostPtr->add("FootPlacementCost", createFootPlacementCost());
   problemPtr_->stateCostPtr->add("CollisionAvoidanceCost", createCollisionAvoidanceCost());
-  // problemPtr_->stateCostPtr->add("SelfCollisionAvoidanceCost", createSelfCollisionAvoidanceCost());
+  problemPtr_->stateCostPtr->add("SelfCollisionAvoidanceCost", createSelfCollisionAvoidanceCost());
   problemPtr_->costPtr->add("JointLimitCost", createJointLimitsSoftConstraint());
   problemPtr_->costPtr->add("TorqueLimitCost", createTorqueLimitsSoftConstraint(jointTorquesForWeightCompensation));
   problemPtr_->costPtr->add("FrictionCones", createFrictionConeCost());

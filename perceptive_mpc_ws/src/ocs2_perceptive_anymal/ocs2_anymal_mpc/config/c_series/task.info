@@ -282,9 +282,9 @@ tracking_cost_weights
 
     foot_position
     {
-      [0]    100.0      ; roll
-      [1]    100.0      ; pitch
-      [2]    100.0      ; yaw
+      [0]    10.0      ; roll
+      [1]    10.0      ; pitch
+      [2]    10.0      ; yaw
       [3]    60.0       ; x
       [4]    60.0       ; y
       [5]    60.0       ; z
@@ -292,9 +292,9 @@ tracking_cost_weights
 
     foot_velocity
     {
-      [0]    15.0       ; wx
-      [1]    15.0       ; wy
-      [2]    15.0       ; wz
+      [0]    .0       ; wx
+      [1]    .0       ; wy
+      [2]    .0       ; wz
       [3]    10.0       ; vx
       [4]    10.0       ; vy
       [5]    10.0       ; vz

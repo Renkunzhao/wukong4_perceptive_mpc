@@ -1,7 +1,7 @@
 # these will overwrite the params in wukong4_hw config.yaml
 wukong4_hw:
   # plain  |  multi-skill challenge | load from png
-  world_type:         plain
+  world_type:         load from png
   # whether have sensors in urdf
   sensored:           false
   # whether use joystick as control
@@ -12,14 +12,14 @@ MrtController:
   # The priority of the thread from 0 (lowest) to 99 (highest)
   mpc_priority:       99
   # whether use state ground truth in simulation
-  cheat_estimator:    false
+  cheat_estimator:    true
   # whether to update dummy observers, this may slow down mrtcontroller, only use it when needed
-  dummy_observer:     false
+  dummy_observer:     true
   joint_kp: 
-        [ 100, 80, 80, 80, 80, 80, 80, 80, 80,
-          50, 75, 100, 100, 20, 20,
-          50, 75, 100, 100, 20, 20 ]
+        [ 500, 80, 80, 80, 80, 80, 80, 80, 80,
+          100, 150, 200, 200, 40, 40,
+          100, 150, 200, 200, 40, 40 ]
   joint_kd:
-        [ 1, .4, .4, .4, .4, .4, .4, .4, .4,
-          .2, .4, .9, .9, .2, .2,
-          .2, .4, .9, .9, .2, .2]
+        [ 2.5, .4, .4, .4, .4, .4, .4, .4, .4,
+          .4, .8, 1.8, 1.8, .4, .4,
+          .4, .8, 1.8, 1.8, .4, .4]

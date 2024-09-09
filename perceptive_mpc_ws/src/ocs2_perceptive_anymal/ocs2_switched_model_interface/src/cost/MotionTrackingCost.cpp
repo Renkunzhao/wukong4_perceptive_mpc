@@ -34,10 +34,13 @@ Eigen::Matrix<SCALAR_T, -1, 1> computeMotionTargets(const comkino_state_s_t<SCAL
   motionTarget.comLinearVelocity = rotateVectorBaseToOrigin(getLinearVelocity(base_baseTwist), eulerAngles);
   for (size_t leg = NUM_3Dof_CONTACT_POINTS; leg < NUM_CONTACT_POINTS; ++leg) {
     vector3_s_t<SCALAR_T> tmpEulerAngle;
+    matrix3_s_t<SCALAR_T> footOriInOrigin;
     motionTarget.jointPosition[leg] = qJoints.template segment<6>(6 * leg);
-    // tmpEulerAngle = kinematics.footOrientationInOriginFrame(leg, basePose, qJoints).eulerAngles(0, 1, 2);
-    // ocs2::makeEulerAnglesUnique(tmpEulerAngle);
-    // motionTarget.footPosition[leg].template head<3>() = tmpEulerAngle;
+    footOriInOrigin = kinematics.footOrientationInOriginFrame(leg, basePose, qJoints);
+    tmpEulerAngle(2) = atan2(-footOriInOrigin(0,1),footOriInOrigin(0,0));
+    tmpEulerAngle(1) = asin(footOriInOrigin(0,2));
+    tmpEulerAngle(0) = atan2(-footOriInOrigin(1,2),footOriInOrigin(2,2));
+    motionTarget.footPosition[leg].template head<3>() = tmpEulerAngle;
     motionTarget.footPosition[leg].template tail<3>() = kinematics.footPositionInOriginFrame(leg, basePose, qJoints);
     motionTarget.jointVelocity[leg] = dqJoints.template segment<6>(6 * leg);
     // motionTarget.footVelocity[leg].template head<3>() = kinematics.footAngularVelocityInOriginFrame(leg, basePose, base_baseTwist, qJoints, dqJoints);

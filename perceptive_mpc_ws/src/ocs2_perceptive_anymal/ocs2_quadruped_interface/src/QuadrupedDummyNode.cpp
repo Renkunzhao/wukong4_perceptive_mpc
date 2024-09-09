@@ -38,7 +38,7 @@ private:
       // for(int i=6;i<9;i++) observation.state[i] += 5*distribution(generator);
     }
     else{
-      for(int i=6;i<9;i++) observation.state[i] += distribution(generator);
+      // for(int i=6;i<9;i++) observation.state[i] += distribution(generator);
     }
   }
 };
