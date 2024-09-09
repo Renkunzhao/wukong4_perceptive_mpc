@@ -1,8 +1,8 @@
 targetDisplacementVelocity      0.2;
 targetDisplacementAcceleration  0.4;
-targetDisplacementVelocity_X    0.4;
-targetDisplacementVelocity_Y    0.2;
-targetRotationVelocity        0.3;
+targetDisplacementVelocity_X    1.5;
+targetDisplacementVelocity_Y    0.4;
+targetRotationVelocity        0.6;
 trajGenerationTimeInterval    2.0;
 comHeight                     0.6;
 

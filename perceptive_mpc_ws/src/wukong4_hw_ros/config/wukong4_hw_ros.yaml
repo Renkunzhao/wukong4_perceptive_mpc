@@ -1,7 +1,7 @@
 # these will overwrite the params in wukong4_hw config.yaml
 wukong4_hw:
   # plain  |  multi-skill challenge | load from png
-  world_type:         load from png
+  world_type:         plain
   # whether have sensors in urdf
   sensored:           false
   # whether use joystick as control
