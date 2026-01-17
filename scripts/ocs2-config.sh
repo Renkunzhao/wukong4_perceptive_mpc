@@ -34,6 +34,6 @@ catkin init
 catkin config --extend /opt/ros/noetic
 catkin config --install
 catkin config --install-space $PROJECT_DIR/install/ocs2/
-catkin config -DCMAKE_BUILD_TYPE=Release -DCMAKE_EXPORT_COMPILE_COMMANDS=ON --cmake-args -Wno-dev
+catkin config -DCMAKE_BUILD_TYPE=Release -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DCMAKE_POLICY_VERSION_MINIMUM=3.5 --cmake-args -Wno-dev
 catkin build raisim 
 catkin build ocs2_legged_robot_raisim convex_plane_decomposition_ros

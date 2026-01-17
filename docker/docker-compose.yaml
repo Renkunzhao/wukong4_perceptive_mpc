@@ -1,0 +1,41 @@
+name: wukong4_perceptive_mpc
+
+services:
+  wukong4_perceptive_mpc:
+    build:
+      context: .                # 指定构建上下文（当前目录）
+      dockerfile: Dockerfile.elevation_mapping    # 默认就是 Dockerfile，可以省略
+    image: wukong4_perceptive_mpc:latest        # image name
+    container_name: wukong4_perceptive_mpc
+    privileged: true
+    security_opt:
+      - seccomp=unconfined
+
+    # GPU 支持
+    runtime: nvidia
+
+    # 环境变量
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      - DISPLAY=${DISPLAY}
+      - XAUTHORITY=${XAUTHORITY}
+      # - XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR}
+      - QT_X11_NO_MITSHM=1
+
+    # 挂载
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      - /etc/localtime:/etc/localtime:ro
+      - /dev/input:/dev/input
+      - /run/udev:/run/udev
+      - ../:/root/code/wukong4_perceptive_mpc
+      - ${HOME}/.raisim/:/root/.raisim/
+
+    # 网络设置
+    network_mode: host
+    ipc: host
+    
+    # 交互式（等价 -it）
+    stdin_open: true
+    tty: true
